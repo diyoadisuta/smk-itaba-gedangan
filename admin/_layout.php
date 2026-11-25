@@ -92,6 +92,19 @@ function render_field(array $field, string $value, string $prefix = ''): void
             $help = ($help !== '' ? $help . ' · ' : '') . 'Pilih file baru untuk mengganti (JPG/PNG/WebP, maks ' . config('upload_max_mb', 8) . ' MB). Otomatis dikompres.';
             break;
 
+        case 'file':
+            $fileKey = 'upload_' . preg_replace('/[^a-z0-9_]+/i', '_', $name);
+            echo '<div class="image-field">';
+            if ($value !== '') {
+                echo '<div class="image-preview"><a class="btn btn--sm" href="' . e(asset($value)) . '" target="_blank" rel="noreferrer">Buka File ↗</a><code>' . e($value) . '</code></div>';
+            }
+            echo '<div class="image-inputs">';
+            echo '<input type="file" name="' . e($fileKey) . '" accept="application/pdf,image/jpeg,image/png,image/webp">';
+            echo '<input id="' . e($id) . '" name="' . e($name) . '" type="text" value="' . e($value) . '" placeholder="Atau tulis path/URL file PDF"' . $req . '>';
+            echo '</div></div>';
+            $help = ($help !== '' ? $help . ' · ' : '') . 'Pilih file PDF atau gambar baru untuk mengganti.';
+            break;
+
         case 'url':
         case 'email':
         case 'number':
@@ -124,6 +137,17 @@ function collect_field_value(array $field, array $postSource, string $uploadPref
         $fileKey = $uploadPrefix . $key;
         if (!empty($_FILES[$fileKey]['name']) && ($_FILES[$fileKey]['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
             $newPath = handle_image_upload($_FILES[$fileKey], $subdir);
+            if ($oldValue !== '' && $oldValue !== $newPath) {
+                delete_upload($oldValue);
+            }
+            return $newPath;
+        }
+    }
+
+    if ($type === 'file') {
+        $fileKey = $uploadPrefix . $key;
+        if (!empty($_FILES[$fileKey]['name']) && ($_FILES[$fileKey]['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+            $newPath = handle_document_upload($_FILES[$fileKey], $subdir);
             if ($oldValue !== '' && $oldValue !== $newPath) {
                 delete_upload($oldValue);
             }

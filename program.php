@@ -61,6 +61,20 @@ require INC_DIR . '/header.php';
                 </div>
               <?php endif; ?>
 
+              <?php $kuliah = lines($pr['peluang_kuliah'] ?? ''); if ($kuliah): ?>
+                <p class="sub-label" style="margin-top:24px">Peluang Kuliah &amp; Studi Lanjut</p>
+                <div class="chips">
+                  <?php foreach ($kuliah as $kl): ?><span><?= e($kl) ?></span><?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+
+              <?php $mitra = lines($pr['mitra_iduka'] ?? ''); if ($mitra): ?>
+                <p class="sub-label" style="margin-top:24px">Peluang Kerja Mitra IDUKA</p>
+                <div class="chips chips--mitra">
+                  <?php foreach ($mitra as $mt): ?><span><?= e($mt) ?></span><?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+
               <?php if (!empty($pr['highlight_judul']) || !empty($pr['highlight_teks'])): ?>
                 <div class="highlight-box">
                   <?= icon('ball') ?>

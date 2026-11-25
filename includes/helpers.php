@@ -156,17 +156,20 @@ function maps_embed_url(): string
     return 'https://maps.google.com/maps?q=' . rawurlencode(s('umum.maps_query')) . '&output=embed';
 }
 
-/** Nomor WhatsApp => link wa.me. */
+/** Nomor WhatsApp / telepon => link wa.me (untuk nomor 08/628) atau tel: (untuk telepon kantor 031). */
 function whatsapp_url(string $number): string
 {
     $digits = preg_replace('/\D+/', '', $number);
     if ($digits === '') {
         return '';
     }
-    if (strpos($digits, '0') === 0) {
-        $digits = '62' . substr($digits, 1);
+    if (strpos($digits, '08') === 0) {
+        return 'https://wa.me/62' . substr($digits, 1);
     }
-    return 'https://wa.me/' . $digits;
+    if (strpos($digits, '628') === 0) {
+        return 'https://wa.me/' . $digits;
+    }
+    return 'tel:' . $digits;
 }
 
 /* ------------------------------------------------------------------ */
@@ -429,6 +432,55 @@ function handle_image_upload(array $file, string $subdir = ''): string
     $moved = defined('CMS_TESTING') ? copy($file['tmp_name'], $target) : move_uploaded_file($file['tmp_name'], $target);
     if (!$moved) {
         throw new RuntimeException('Gagal menyimpan gambar.');
+    }
+    return $rel;
+}
+
+/**
+ * Memproses upload dokumen (PDF atau gambar) untuk brosur/lampiran.
+ *
+ * @throws RuntimeException bila file tidak valid.
+ */
+function handle_document_upload(array $file, string $subdir = 'docs'): string
+{
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('Upload dokumen gagal (kode: ' . ($file['error'] ?? -1) . ').');
+    }
+    $maxBytes = (int) config('upload_max_mb', 8) * 3 * 1024 * 1024; // maks 24 MB untuk PDF brosur
+    if ($file['size'] > $maxBytes) {
+        throw new RuntimeException('Ukuran dokumen terlalu besar (maks 24 MB).');
+    }
+    if (!is_uploaded_file($file['tmp_name']) && !defined('CMS_TESTING')) {
+        throw new RuntimeException('File upload tidak valid.');
+    }
+
+    $ext = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
+    if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+        return handle_image_upload($file, $subdir);
+    }
+    if ($ext !== 'pdf') {
+        throw new RuntimeException('Format dokumen harus PDF atau gambar (JPG/PNG/WebP).');
+    }
+    $head = (string) file_get_contents($file['tmp_name'], false, null, 0, 5);
+    if ($head !== '%PDF-') {
+        throw new RuntimeException('File PDF tidak valid.');
+    }
+
+    $subdir = trim($subdir, '/');
+    $relDir = UPLOAD_URL . '/' . ($subdir !== '' ? $subdir . '/' : '') . date('Y/m');
+    $absDir = ROOT_DIR . '/' . $relDir;
+    if (!is_dir($absDir) && !mkdir($absDir, 0775, true) && !is_dir($absDir)) {
+        throw new RuntimeException('Folder upload tidak dapat dibuat.');
+    }
+
+    $base = strtolower(pathinfo((string) $file['name'], PATHINFO_FILENAME));
+    $base = trim(preg_replace('/[^a-z0-9]+/', '-', $base) ?? '', '-');
+    $base = substr($base !== '' ? $base : 'dokumen', 0, 50) . '-' . bin2hex(random_bytes(3));
+    $rel  = $relDir . '/' . $base . '.pdf';
+    $target = ROOT_DIR . '/' . $rel;
+    $moved = defined('CMS_TESTING') ? copy($file['tmp_name'], $target) : move_uploaded_file($file['tmp_name'], $target);
+    if (!$moved) {
+        throw new RuntimeException('Gagal menyimpan dokumen PDF.');
     }
     return $rel;
 }

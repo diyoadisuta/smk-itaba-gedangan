@@ -22,8 +22,10 @@ function seed_data(): array
                 'tagline' => '“Kreatif Berkarya, Siap Menghadapi Industri Global”',
                 'ringkasan' => 'Kreatif berkarya di bidang desain grafis, ilustrasi, foto, video, animasi, UI/UX, serta peluang magang dan karier ke Jepang.',
                 'deskripsi' => 'Program keahlian yang membekali peserta didik dengan kemampuan menciptakan karya visual untuk kebutuhan komunikasi, promosi, branding, media digital, dan industri kreatif modern.',
-                'kompetensi' => "Desain grafis & ilustrasi\nFotografi & videografi\nAnimasi & motion graphics\nDesain UI/UX\nBranding & desain kemasan\nPenguasaan software desain",
-                'peluang' => "Desainer Grafis\nIllustrator\nContent Creator\nVideographer\nEditor Video\nAnimator\nUI/UX Designer\nPhotographer\nSocial Media Designer\nWirausaha Kreatif",
+                'kompetensi' => "Desain grafis & ilustrasi\nAnimasi 2D & 3D\nFotografi, videografi & Adobe Editing\nPenguasaan CorelDraw & software desain\nDesain media interaktif & UI/UX\nBranding & desain kemasan",
+                'peluang' => "Graphic Designer\nEO (Event Organizer)\nSutradara / Produser\nAdvertising (Periklanan)\nWeb & UI/UX Designer\nYoutuber & Content Creator\nIllustrator & Animator\nVideographer & Photographer\nWirausaha Kreatif",
+                'peluang_kuliah' => "Desain Komunikasi Visual\nIlmu Komunikasi\nIlmu Teknologi\nTeknologi Game\nFilm & Televisi (Broadcasting)\nInformatika\nAnimasi 2D dan 3D",
+                'mitra_iduka' => "Agrinesia\niNews TV\nPolygon\nATV\nMasmedia\nJawa Pos TV\nJTV\nTVRI\nJapfa\nAngkasa Pura Airports",
                 'highlight_judul' => 'Peluang Magang & Karier ke Jepang',
                 'highlight_teks' => 'Lulusan DKV berpeluang mengikuti program magang dan bekerja di industri kreatif luar negeri, termasuk peluang kerja sama penyaluran tenaga kerja ke Jepang sesuai kualifikasi dan persyaratan.',
             ],
@@ -33,8 +35,10 @@ function seed_data(): array
                 'tagline' => '“Terampil Menguasai Teknologi Otomotif, Siap Kerja dan Berkarier Global”',
                 'ringkasan' => 'Kuasai perawatan mesin, kelistrikan, diagnosis kendaraan ringan, dan raih peluang karier hingga perusahaan otomotif Jepang.',
                 'deskripsi' => 'Program keahlian yang membekali peserta didik dengan keterampilan dalam perawatan, perbaikan, diagnosis, dan pemeliharaan kendaraan ringan serta teknologi otomotif modern.',
-                'kompetensi' => "Perawatan mesin kendaraan\nSistem kelistrikan otomotif\nPemindah tenaga, chassis & rem\nSistem kemudi & AC kendaraan\nDiagnosis kerusakan & alat ukur\nPenerapan K3 dan budaya industri",
-                'peluang' => "Teknisi / Mekanik Otomotif\nService Advisor\nTeknisi Bengkel Resmi\nTeknisi Kendaraan Ringan\nWirausaha Bengkel Otomotif",
+                'kompetensi' => "Perbaikan & perawatan sistem injeksi diesel\nPerbaikan unit kopling & sistem starter\nPerawatan & perbaikan sepeda motor\nPerbaikan transmisi & sistem AC kendaraan\nSistem kelistrikan, chassis & diagnosis kerusakan\nPenerapan K3 dan budaya industri",
+                'peluang' => "Teknisi Kendaraan Ringan\nModifikator Kendaraan Ringan\nOperator Alat Berat\nStaff Kapal Pesiar\nService Advisor & Teknisi Bengkel Resmi\nWiraswasta Bidang Otomotif",
+                'peluang_kuliah' => "Teknologi Mekanika Otomotif\nPendidikan Teknik Mesin\nTeknologi Otomotif\nTeknik Mesin\nTeknik K3\nTeknik Industri\nTeknik Otomotif",
+                'mitra_iduka' => "Agrinesia\nPolygon\nAuto 2000\nAspira\nPT. Astra Honda Motor (AHM)\nAsri Motor\nAngkasa Pura Airports\nArista\nB&D Transformer",
                 'highlight_judul' => 'Peluang Magang & Karier di Perusahaan Otomotif Jepang',
                 'highlight_teks' => 'Lulusan TKR memiliki akses peluang magang ke Jepang dan mengembangkan karier hingga bekerja di perusahaan otomotif Jepang melalui program kemitraan dan seleksi yang tersedia.',
             ],
@@ -110,9 +114,9 @@ function seed_data(): array
         ],
 
         'spmb_gelombang' => [
-            ['label' => 'Gelombang Istimewa', 'tanggal' => '01 Nov — 30 Des 2026', 'keterangan' => 'Periode pendaftaran awal', 'featured' => '1'],
-            ['label' => 'Gelombang 1', 'tanggal' => '01 Jan — 30 Mar 2027', 'keterangan' => 'Periode pendaftaran reguler 1'],
-            ['label' => 'Gelombang 2', 'tanggal' => '01 Apr — 10 Jul 2027', 'keterangan' => 'Periode pendaftaran reguler 2'],
+            ['label' => 'Gelombang Istimewa', 'tanggal' => '01 Nov — 30 Des 2026', 'testing' => '09 Januari 2027', 'daftar_ulang' => '16 Nov — 31 Des 2026', 'keterangan' => 'Periode pendaftaran awal', 'featured' => '1'],
+            ['label' => 'Gelombang 1', 'tanggal' => '01 Jan — 30 Mar 2027', 'testing' => '03 April 2027', 'daftar_ulang' => '01 Apr — 30 Mei 2027', 'keterangan' => 'Periode pendaftaran reguler 1'],
+            ['label' => 'Gelombang 2', 'tanggal' => '01 Apr — 10 Jul 2027', 'testing' => '10 Juli 2027', 'daftar_ulang' => '10 — 31 Jul 2027', 'keterangan' => 'Periode pendaftaran reguler 2'],
         ],
 
         'spmb_biaya' => [
@@ -123,13 +127,14 @@ function seed_data(): array
         ],
 
         'spmb_syarat' => [
-            ['teks' => 'Fotokopi ijazah SD/MI — 2 lembar'],
-            ['teks' => 'Fotokopi ijazah / SKHU / SKL dari SMP/MTs asal — 2 lembar'],
-            ['teks' => 'Fotokopi Kartu Keluarga (KK) — 2 lembar'],
+            ['teks' => 'Fotokopi ijazah / SKHU / SKL dari SMP/MTs asal terlegalisir — 2 lembar'],
+            ['teks' => 'Fotokopi ijazah / SKHU / SKL dari SD/MI asal terlegalisir — 2 lembar'],
             ['teks' => 'Fotokopi Akta Kelahiran — 2 lembar'],
+            ['teks' => 'Fotokopi Kartu Keluarga (KK) — 2 lembar'],
             ['teks' => 'Fotokopi KTP orang tua (Ayah dan Ibu) — 2 lembar'],
-            ['teks' => 'Pas foto hitam putih 3×4 (seragam SMP/MTs asal) — 4 lembar'],
             ['teks' => 'Fotokopi kartu KIP / PIP / KPS / PKH — 2 lembar (jika ada)'],
+            ['teks' => 'Pas foto hitam putih 3×4 (berseragam SMP/MTs asal) — 4 lembar'],
+            ['teks' => 'Foto / cetak NISN dari web (https://nisn.data.kemdikbud.go.id/page/data) — 2 lembar'],
         ],
 
         'prestasi_kategori' => [

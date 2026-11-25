@@ -73,7 +73,7 @@ function settings_schema(): array
                     fld('topbar_address', 'Alamat singkat (bar atas)', 'text', 'Tebel, Gedangan, Sidoarjo'),
                     fld('address', 'Alamat lengkap', 'textarea', 'Jl. RA Mustika Tebel Timur, RT 02 RW 07, Desa Tebel, Kecamatan Gedangan, Kabupaten Sidoarjo 61254'),
                     fld('email', 'Email resmi', 'email', 'semkitaba10@gmail.com'),
-                    fld('whatsapp', 'Nomor WhatsApp / telepon (opsional)', 'text', '', ['help' => 'Contoh: 081234567890. Kosongkan bila tidak ingin ditampilkan.']),
+                    fld('whatsapp', 'Nomor WhatsApp / telepon (opsional)', 'text', '(031) 8918242', ['help' => 'Contoh: (031) 8918242 atau 081234567890. Kosongkan bila tidak ingin ditampilkan.']),
                     fld('maps_query', 'Kata kunci lokasi Google Maps', 'text', 'SMK ITABA Tebel Gedangan Sidoarjo', ['help' => 'Teks yang dicari di Google Maps untuk peta & tombol petunjuk arah.']),
                 ],
                 'Media Sosial' => [
@@ -88,7 +88,7 @@ function settings_schema(): array
                 'SPMB (Penerimaan Siswa Baru)' => [
                     fld('spmb_label', 'Label menu SPMB', 'text', 'SPMB 2027/2028'),
                     fld('spmb_tahun', 'Tahun ajaran SPMB', 'text', '2027/2028'),
-                    fld('spmb_form_url', 'Link formulir pendaftaran online', 'url', 'https://forms.gle/X3WHkQAgbmE7r7Aj8'),
+                    fld('spmb_form_url', 'Link formulir pendaftaran online', 'url', 'https://tally.so/r/DqpegX'),
                 ],
             ],
         ],
@@ -266,36 +266,62 @@ function settings_schema(): array
 
         'spmb' => [
             'title' => 'SPMB',
-            'desc'  => 'Informasi penerimaan siswa baru. Gelombang, biaya, dan persyaratan dikelola di daftar masing-masing.',
+            'desc'  => 'Informasi penerimaan siswa baru, brosur resmi, beasiswa & program unggulan. Gelombang, biaya, dan persyaratan dikelola di daftar masing-masing.',
             'icon'  => 'calendar',
             'page'  => 'spmb.php',
             'sections' => [
                 'Kepala Halaman' => array_merge(
-                    hero_fields('Penerimaan Siswa Baru · Tahun Ajaran 2027/2028', 'Langkah pertamamu<br>dimulai <em>di sini.</em>', 'Pilih bidang keahlian DKV atau TKR, siapkan berkas pendaftaran, dan bergabung bersama keluarga besar SMK ITABA.', 'ITABA', 'SPMB 2027/2028 — SMK ITABA Gedangan', 'Informasi SPMB SMK ITABA tahun ajaran 2027/2028: jadwal gelombang, rincian biaya seragam siap pakai, persyaratan, formulir online, dan kontak admin.'),
+                    hero_fields('Penerimaan Siswa Baru · Tahun Ajaran 2027/2028', 'Langkah pertamamu<br>dimulai <em>di sini.</em>', 'Pilih bidang keahlian DKV atau TKR, siapkan berkas pendaftaran, dan bergabung bersama keluarga besar SMK ITABA.', 'ITABA', 'SPMB 2027/2028 — SMK ITABA Gedangan', 'Informasi SPMB SMK ITABA tahun ajaran 2027/2028: jadwal gelombang, rincian biaya seragam siap pakai, beasiswa & program unggulan, persyaratan, brosur, dan formulir online.'),
                     [
                         fld('hero_button', 'Teks tombol formulir', 'text', 'Isi formulir pendaftaran'),
                         fld('badge_image', 'Gambar lencana SPMB', 'image', 'assets/img/lencana-spmb.webp'),
                     ]
                 ),
-                'Jadwal' => head_fields('jadwal', '01 — Jadwal pendaftaran', 'Pilih gelombang<br><em>yang sesuai.</em>', 'Pastikan mengecek informasi terbaru dengan panitia. Pendaftaran dibuka melalui 3 gelombang terstruktur.'),
+                'Jadwal' => array_merge(
+                    head_fields('jadwal', '01 — Jadwal pendaftaran', 'Pilih gelombang<br><em>yang sesuai.</em>', 'Pastikan mengecek informasi terbaru dengan panitia. Pendaftaran dibuka melalui 3 gelombang terstruktur lengkap dengan jadwal testing dan daftar ulang.'),
+                    [
+                        fld('jadwal_jam', 'Hari & jam pelayanan pendaftaran', 'text', 'Senin s.d. Sabtu · Pukul 07.00 s.d. 13.00 WIB'),
+                        fld('jadwal_catatan', 'Catatan kuota pendaftaran', 'text', 'Pendaftaran sewaktu-waktu akan ditutup apabila pagu/kuota telah terpenuhi.'),
+                    ]
+                ),
                 'Biaya' => array_merge(
-                    head_fields('biaya', '02 — Rincian biaya', 'Rencanakan<br><em>pendaftaranmu.</em>', 'Informasi biaya resmi berdasarkan dokumen SPMB SMK ITABA tahun ajaran 2027/2028.'),
+                    head_fields('biaya', '02 — Rincian biaya', 'Rencanakan<br><em>pendaftaranmu.</em>', 'Informasi biaya resmi berdasarkan brosur SPMB SMK ITABA tahun ajaran 2027/2028.'),
                     [
                         fld('biaya_cakupan', 'Keterangan cakupan biaya', 'rich', '<strong>Cakupan Biaya:</strong> Biaya gelombang di atas sudah mencakup <strong>5 stel seragam (sudah terjahit dan siap pakai)</strong>, atribut seragam lengkap, dan kegiatan MPLS (Masa Pengenalan Lingkungan Sekolah).'),
                         fld('biaya_spp', 'Catatan SPP', 'textarea', 'SPP diperkirakan tetap Rp200.000/bulan (mengacu pada bulan Juli 2026). Mohon konfirmasi nominal tahun ajaran 2027/2028 kepada panitia saat pendaftaran.'),
                     ]
                 ),
-                'Persyaratan' => head_fields('syarat', '03 — Persyaratan', 'Siapkan berkas<br><em>pendaftaran.</em>', 'Isi formulir pendaftaran dan serahkan dengan melampirkan berkas persyaratan berikut (fotokopi masing-masing 2 lembar, kecuali pas foto).'),
+                'Beasiswa & Program Unggulan' => array_merge(
+                    head_fields('unggulan', '03 — Keunggulan & Beasiswa', 'Beasiswa &amp; program<br><em>unggulan sekolah.</em>', 'SMK ITABA menghadirkan dukungan beasiswa serta program unggulan keagamaan, kewirausahaan, hingga penyaluran magang dan kerja ke Jepang.'),
+                    [
+                        fld('beasiswa_judul', 'Judul kartu beasiswa', 'text', 'Beasiswa Unggulan Sekolah'),
+                        fld('beasiswa_sub', 'Subjudul kartu beasiswa', 'text', 'Dukungan biaya pendidikan bagi siswa berprestasi & membutuhkan'),
+                        fld('beasiswa_list', 'Daftar beasiswa (satu per baris)', 'lines', "Beasiswa Prestasi\nBeasiswa Program Tahfidz\nBeasiswa Siswa Kurang Mampu\nBeasiswa PIP (Program Indonesia Pintar)"),
+                        fld('prog_unggulan_judul', 'Judul kartu program unggulan', 'text', 'Program Unggulan Sekolah'),
+                        fld('prog_unggulan_sub', 'Subjudul kartu program unggulan', 'text', 'Penguatan karakter santri, kemandirian & karier global'),
+                        fld('prog_unggulan_list', 'Daftar program unggulan (satu per baris)', 'lines', "Program Diniyah\nProgram Tahfidz Al-Qur'an\nProgram Kewirausahaan\nProgram Magang di Jepang\nPenyaluran Tenaga Kerja melalui BKK Disnaker"),
+                    ]
+                ),
+                'Persyaratan' => head_fields('syarat', '04 — Persyaratan', 'Siapkan berkas<br><em>pendaftaran.</em>', 'Isi formulir pendaftaran dengan melampirkan berkas persyaratan berikut dan melunasi biaya formulir pendaftaran sebesar Rp100.000.'),
+                'Brosur Resmi SPMB' => array_merge(
+                    head_fields('brosur', '05 — Brosur Resmi SPMB', 'Lihat &amp; unduh<br><em>brosur lengkap.</em>', 'Klik gambar brosur di bawah untuk memperbesar tampilan penuh, atau unduh file PDF untuk disimpan dan dibagikan.'),
+                    [
+                        fld('brosur_img1', 'Gambar brosur halaman 1 (depan)', 'image', 'assets/img/brosur-spmb-1.webp'),
+                        fld('brosur_img2', 'Gambar brosur halaman 2 (belakang)', 'image', 'assets/img/brosur-spmb-2.webp'),
+                        fld('brosur_file', 'File PDF brosur untuk diunduh', 'file', 'assets/docs/brosur-spmb-smk-itaba.pdf'),
+                        fld('brosur_btn', 'Teks tombol unduh brosur', 'text', 'Unduh Brosur SPMB (PDF)'),
+                    ]
+                ),
                 'QR Code Daftar & Bertanya' => array_merge(
-                    head_fields('daftar', '04 — Daftar dan bertanya', 'Semua informasi<br><em>dalam genggaman.</em>', 'Scan QR code untuk langsung membuka formulir pendaftaran online atau menghubungi admin SPMB.'),
+                    head_fields('daftar', '06 — Daftar dan bertanya', 'Semua informasi<br><em>dalam genggaman.</em>', 'Scan QR code untuk langsung membuka formulir pendaftaran online (Tally) atau menghubungi WhatsApp admin SPMB.'),
                     [
                         fld('qr_form', 'QR formulir', 'image', 'assets/img/qr-formulir-spmb.png'),
                         fld('qr_form_label', 'QR formulir: label', 'text', 'SCAN UNTUK MENDAFTAR'),
-                        fld('qr_form_title', 'QR formulir: judul', 'text', 'Formulir SPMB'),
+                        fld('qr_form_title', 'QR formulir: judul', 'text', 'Formulir SPMB Online'),
                         fld('qr_admin', 'QR admin', 'image', 'assets/img/qr-admin-spmb.png'),
                         fld('qr_admin_label', 'QR admin: label', 'text', 'INFORMASI PENDAFTARAN'),
-                        fld('qr_admin_title', 'QR admin: judul', 'text', 'Admin SPMB'),
-                        fld('qr_admin_text', 'QR admin: keterangan', 'text', 'Scan untuk menghubungi nomor resmi panitia sekolah.'),
+                        fld('qr_admin_title', 'QR admin: judul', 'text', 'WA Admin SPMB'),
+                        fld('qr_admin_text', 'QR admin: keterangan', 'text', 'Scan untuk menghubungi nomor WhatsApp resmi panitia sekolah.'),
                     ]
                 ),
                 'Sekretariat' => array_merge(
@@ -380,6 +406,8 @@ function collections_schema(): array
                 fld('deskripsi', 'Deskripsi utama', 'textarea'),
                 fld('kompetensi', 'Kompetensi yang dipelajari (satu per baris)', 'lines'),
                 fld('peluang', 'Peluang kerja (satu per baris)', 'lines'),
+                fld('peluang_kuliah', 'Peluang kuliah / studi lanjut (satu per baris)', 'lines'),
+                fld('mitra_iduka', 'Mitra IDUKA / dunia industri (satu per baris)', 'lines'),
                 fld('highlight_judul', 'Kotak sorotan: judul', 'text'),
                 fld('highlight_teks', 'Kotak sorotan: isi', 'textarea'),
             ],
@@ -446,11 +474,13 @@ function collections_schema(): array
         'spmb_gelombang' => [
             'title' => 'Gelombang SPMB', 'singular' => 'gelombang', 'group' => 'spmb',
             'desc' => 'Tampil di halaman SPMB dan kartu SPMB di Beranda.',
-            'columns' => ['label', 'tanggal'],
+            'columns' => ['label', 'tanggal', 'testing'],
             'fields' => [
                 fld('label', 'Nama gelombang', 'text', '', ['required' => true]),
-                fld('tanggal', 'Periode', 'text', '', ['help' => 'Contoh: 01 Jan — 30 Mar 2027']),
-                fld('keterangan', 'Keterangan', 'text'),
+                fld('tanggal', 'Periode pendaftaran', 'text', '', ['help' => 'Contoh: 01 Jan — 30 Mar 2027']),
+                fld('testing', 'Jadwal testing', 'text', '', ['help' => 'Contoh: 03 April 2027']),
+                fld('daftar_ulang', 'Jadwal daftar ulang', 'text', '', ['help' => 'Contoh: 01 Apr s.d. 30 Mei 2027']),
+                fld('keterangan', 'Keterangan singkat', 'text'),
                 fld('featured', 'Sorot (kartu berwarna gelap)', 'checkbox'),
             ],
         ],
