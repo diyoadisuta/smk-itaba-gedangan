@@ -1,0 +1,198 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getIdentitas, reader } from '../lib/content';
+import { assetUrl, num2, paragraphs, rich } from '../lib/format';
+import { renderIcon } from '../lib/icons';
+
+const id = await getIdentitas();
+const profil = (await reader.singletons.profil.read())!;
+
+const fakta = profil.fakta.filter((x) => x.tampil !== false);
+const rutinitas = profil.rutinitas.filter((x) => x.tampil !== false);
+const nilai = profil.nilai.filter((x) => x.tampil !== false);
+const fasilitas = profil.fasilitas.filter((x) => x.tampil !== false);
+const ekskul = profil.ekskul.filter((x) => x.tampil !== false);
+const marqueeWords = profil.marquee.length ? profil.marquee : ['Berkarakter', 'Inovatif', 'Kompetitif'];
+---
+<BaseLayout title={profil.meta_title} description={profil.meta_description} activePage="profil">
+  <main id="konten">
+    <section class="page-hero" data-watermark={profil.hero_watermark}>
+      <img class="page-hero-media" src={assetUrl(profil.hero_image)} alt="" />
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb reveal" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Profil</span></nav>
+        <p class="eyebrow reveal">{profil.hero_eyebrow}</p>
+        <h1 class="reveal" data-delay="1" set:html={rich(profil.hero_title)} />
+        <p class="reveal" data-delay="2">{profil.hero_text}</p>
+      </div>
+    </section>
+
+    <!-- Tentang kami -->
+    <section class="section" id="tentang" aria-labelledby="tentang-title">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">{profil.tentang_eyebrow}</p>
+          <h2 id="tentang-title" class="display" set:html={rich(profil.tentang_title)} />
+          <p class="lead">{profil.tentang_lead}</p>
+          <Fragment set:html={paragraphs(profil.tentang_body)} />
+        </div>
+        <aside class="fact-card reveal" data-delay="1" aria-label="Fakta sekolah">
+          <div class="fact-big">{id.tahun_berdiri}</div>
+          <p class="fact-caption">{profil.fact_caption}</p>
+          <dl class="fact-list">
+            {fakta.map((f) => (
+              <div><dt>{f.label}</dt><dd>{f.nilai}</dd></div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pembiasaan Keagamaan -->
+    <section class="section section--tint" id="pembiasaan" aria-labelledby="pembiasaan-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{profil.pembiasaan_eyebrow}</p>
+            <h2 id="pembiasaan-title" class="display" set:html={rich(profil.pembiasaan_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{profil.pembiasaan_text}</p>
+        </div>
+
+        <div class="routine-grid">
+          {rutinitas.map((rt, i) => (
+            <article class="routine-card reveal" data-delay={i % 3 ? String(i % 3) : undefined}>
+              <span class="routine-time">{rt.waktu}</span>
+              <h3>{rt.judul}</h3>
+              <p>{rt.deskripsi}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Nilai Kami -->
+    <section class="section" id="nilai" aria-labelledby="nilai-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{profil.nilai_eyebrow}</p>
+            <h2 id="nilai-title" class="display" set:html={rich(profil.nilai_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{profil.nilai_text}</p>
+        </div>
+        <div class="value-grid">
+          {nilai.map((nl, i) => (
+            <article class="value-card reveal" data-delay={i % 3 ? String(i % 3) : undefined}>
+              <span class="value-num">{num2(i + 1)}</span>
+              <span class="icon-badge" set:html={renderIcon(nl.icon || 'star')} />
+              <h3>{nl.judul}</h3>
+              <p>{nl.deskripsi}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Fasilitas -->
+    <section class="section section--tint" id="fasilitas" aria-labelledby="fasilitas-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{profil.fasilitas_eyebrow}</p>
+            <h2 id="fasilitas-title" class="display" set:html={rich(profil.fasilitas_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{profil.fasilitas_text}</p>
+        </div>
+
+        <div class="facility-lead-box reveal">
+          <div class="facility-lead-badge">
+            <strong>{profil.fasilitas_badge_big}</strong>
+            <span>{profil.fasilitas_badge_small}</span>
+          </div>
+          <p set:html={rich(profil.fasilitas_lead)} />
+        </div>
+
+        <div class="facility-grid">
+          {fasilitas.map((fs, i) => (
+            <article class="facility-card reveal" data-delay={i % 3 ? String(i % 3) : undefined}>
+              <span class="icon-badge" set:html={renderIcon(fs.icon || 'building')} />
+              <div><strong>{fs.nama}</strong><small>{fs.keterangan}</small></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Ekskul -->
+    <section class="section" id="ekskul" aria-labelledby="ekskul-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{profil.ekskul_eyebrow}</p>
+            <h2 id="ekskul-title" class="display" set:html={rich(profil.ekskul_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{profil.ekskul_text}</p>
+        </div>
+
+        <div class="ekskul-category-grid">
+          {ekskul.map((ek, i) => (
+            <article class="ekskul-category reveal" data-delay={i % 2 ? '1' : undefined}>
+              <div>
+                <div class="ekskul-cat-head">
+                  <span class:list={['icon-badge', { 'icon-badge--lime': ek.aksen }]} set:html={renderIcon(ek.icon || 'star')} />
+                  <div>
+                    <h3>{ek.judul}</h3>
+                    <p>{ek.subjudul}</p>
+                  </div>
+                </div>
+                <ul class="ekskul-list" style="margin-top:20px">
+                  {ek.daftar.map((item) => (
+                    <li>
+                      <span class="ekskul-dot"></span>
+                      <span>{item.nama}</span>
+                      {item.tag && <span class="ekskul-tag">{item.tag}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Sejarah -->
+    <section class="section section--tint" id="sejarah" aria-labelledby="sejarah-title">
+      <div class="container split">
+        <div class="media-frame reveal">
+          <img src={assetUrl(profil.sejarah_image)} alt={`Tampak gedung ${id.site_name}`} loading="lazy" />
+          <span class="media-tag">{profil.sejarah_tag}</span>
+        </div>
+        <div class="history-copy reveal" data-delay="1">
+          <p class="eyebrow">{profil.sejarah_eyebrow}</p>
+          <h2 id="sejarah-title" class="display" set:html={rich(profil.sejarah_title)} />
+          <Fragment set:html={paragraphs(profil.sejarah_body)} />
+          {profil.sejarah_quote && <blockquote class="pull-quote">{profil.sejarah_quote}</blockquote>}
+        </div>
+      </div>
+    </section>
+
+    <!-- Motto -->
+    <div class="marquee" aria-label={marqueeWords.join(', ')}>
+      <div class="marquee-track" aria-hidden="true">
+        {[0, 1, 2, 3].flatMap(() => marqueeWords).map((mw) => <span>{mw}</span>)}
+      </div>
+    </div>
+
+    <section class="section" aria-label="Halaman selanjutnya">
+      <div class="container">
+        <a class="next-page reveal" id="next-program" href="/program">
+          <div><small>Selanjutnya</small><strong>Program Keahlian DKV &amp; TKR</strong></div>
+          <span class="tile-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

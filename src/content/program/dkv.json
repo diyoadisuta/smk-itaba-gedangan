@@ -1,0 +1,55 @@
+{
+    "nama": "Desain Komunikasi Visual",
+    "singkatan": "DKV",
+    "kode": "01 / KREATIF DIGITAL",
+    "gaya": "dkv",
+    "icon": "pen",
+    "simbol": "✳",
+    "tagline": "“Kreatif Berkarya, Siap Menghadapi Industri Global”",
+    "ringkasan": "Kreatif berkarya di bidang desain grafis, ilustrasi, foto, video, animasi, UI/UX, serta peluang magang dan karier ke Jepang.",
+    "deskripsi": "Program keahlian yang membekali peserta didik dengan kemampuan menciptakan karya visual untuk kebutuhan komunikasi, promosi, branding, media digital, dan industri kreatif modern.",
+    "kompetensi": [
+        "Desain grafis & ilustrasi",
+        "Animasi 2D & 3D",
+        "Fotografi, videografi & Adobe Editing",
+        "Penguasaan CorelDraw & software desain",
+        "Desain media interaktif & UI/UX",
+        "Branding & desain kemasan"
+    ],
+    "peluang": [
+        "Graphic Designer",
+        "EO (Event Organizer)",
+        "Sutradara / Produser",
+        "Advertising (Periklanan)",
+        "Web & UI/UX Designer",
+        "Youtuber & Content Creator",
+        "Illustrator & Animator",
+        "Videographer & Photographer",
+        "Wirausaha Kreatif"
+    ],
+    "peluang_kuliah": [
+        "Desain Komunikasi Visual",
+        "Ilmu Komunikasi",
+        "Ilmu Teknologi",
+        "Teknologi Game",
+        "Film & Televisi (Broadcasting)",
+        "Informatika",
+        "Animasi 2D dan 3D"
+    ],
+    "mitra_iduka": [
+        "Agrinesia",
+        "iNews TV",
+        "Polygon",
+        "ATV",
+        "Masmedia",
+        "Jawa Pos TV",
+        "JTV",
+        "TVRI",
+        "Japfa",
+        "Angkasa Pura Airports"
+    ],
+    "highlight_judul": "Peluang Magang & Karier ke Jepang",
+    "highlight_teks": "Lulusan DKV berpeluang mengikuti program magang dan bekerja di industri kreatif luar negeri, termasuk peluang kerja sama penyaluran tenaga kerja ke Jepang sesuai kualifikasi dan persyaratan.",
+    "urutan": 10,
+    "tampil": true
+}

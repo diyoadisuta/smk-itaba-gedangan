@@ -1,0 +1,81 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { activeSorted, reader } from '../lib/content';
+import { assetUrl, paragraphs, rich } from '../lib/format';
+import { renderIcon } from '../lib/icons';
+
+const page = (await reader.singletons.sambutanPage.read())!;
+const guru = activeSorted(await reader.collections.guru.all());
+---
+<BaseLayout title={page.meta_title} description={page.meta_description} activePage="sambutan">
+  <main id="konten">
+    <section class="page-hero" data-watermark={page.hero_watermark}>
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb reveal" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Sambutan</span></nav>
+        <p class="eyebrow reveal">{page.hero_eyebrow}</p>
+        <h1 class="reveal" data-delay="1" set:html={rich(page.hero_title)} />
+        <p class="reveal" data-delay="2">{page.hero_text}</p>
+      </div>
+    </section>
+
+    <!-- Sambutan Kepala Sekolah -->
+    <section class="section" id="kepala-sekolah" aria-labelledby="sambutan-title">
+      <div class="container welcome-grid">
+        <figure class="principal reveal">
+          <img src={assetUrl(page.kepsek_foto)} alt={`${page.kepsek_nama}, ${page.kepsek_jabatan}`} />
+          <figcaption><span>{page.kepsek_label}</span><strong>{page.kepsek_nama}</strong></figcaption>
+        </figure>
+        <div class="welcome-quote reveal" data-delay="1">
+          <p class="eyebrow">{page.sambutan_eyebrow}</p>
+          <h2 id="sambutan-title" class="display" set:html={rich(page.sambutan_title)} />
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>{page.sambutan_quote}</blockquote>
+          <div style="margin-bottom:28px;color:#4b5a52;line-height:1.75" set:html={paragraphs(page.sambutan_body)} />
+          <div class="signature">
+            <span class="icon-badge icon-badge--lime" set:html={renderIcon('user')} />
+            <div><strong>{page.kepsek_nama}</strong><span>{page.kepsek_jabatan}</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warga sekolah -->
+    <section class="section section--tint" id="pendidik" aria-labelledby="pendidik-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{page.pendidik_eyebrow}</p>
+            <h2 id="pendidik-title" class="display" set:html={rich(page.pendidik_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{page.pendidik_text}</p>
+        </div>
+
+        <div class="people-grid">
+          {guru.map(({ entry: gr }, i) => (
+            <article class:list={['person', { featured: gr.featured }, 'reveal']} data-delay={i % 3 ? String(i % 3) : undefined}>
+              <div class="person-photo"><img src={assetUrl(gr.foto)} alt={gr.nama} loading="lazy" /></div>
+              <div class="person-info">
+                <div>
+                  <span class="person-role">{gr.jabatan}</span>
+                  <strong>{gr.nama}</strong>
+                </div>
+                <p class="person-message">{gr.pesan}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Halaman selanjutnya">
+      <div class="container">
+        <a class="next-page reveal" id="next-kontak" href="/kontak">
+          <div><small>Selanjutnya</small><strong>Kunjungi &amp; Hubungi Kami</strong></div>
+          <span class="tile-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

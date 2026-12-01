@@ -1,0 +1,122 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { activeSorted, reader } from '../lib/content';
+import { rich } from '../lib/format';
+import { renderIcon } from '../lib/icons';
+
+const page = (await reader.singletons.programPage.read())!;
+const programs = activeSorted(await reader.collections.program.all());
+---
+<BaseLayout title={page.meta_title} description={page.meta_description} activePage="program">
+  <main id="konten">
+    <section class="page-hero" data-watermark={page.hero_watermark}>
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb reveal" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Program Keahlian</span></nav>
+        <p class="eyebrow reveal">{page.hero_eyebrow}</p>
+        <h1 class="reveal" data-delay="1" set:html={rich(page.hero_title)} />
+        <p class="reveal" data-delay="2">{page.hero_text}</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Daftar program keahlian">
+      <div class="container">
+        {programs.map(({ slug, entry: pr }, i) => {
+          const style = pr.gaya === 'tkr' ? 'tkr' : 'dkv';
+          const tagColor = style === 'tkr' ? 'var(--lime)' : 'var(--lime-soft)';
+          return (
+            <article class:list={['program-detail', { reverse: i % 2 === 1 }, 'reveal']} id={slug} aria-labelledby={`${slug}-title`}>
+              <div class={`program-visual program-visual--${style}`}>
+                <span class="tile-symbol" aria-hidden="true">{pr.simbol || '✳'}</span>
+                <div class="tile-top">
+                  <span class="icon-badge icon-badge--lime" set:html={renderIcon(pr.icon || 'star')} />
+                </div>
+                <div>
+                  <p class="tile-code">{pr.kode}</p>
+                  <h2 id={`${slug}-title`}>{pr.nama}{pr.singkatan && <> <small>{pr.singkatan}</small></>}</h2>
+                  {pr.tagline && <p style={`margin-top:12px;font-size:14px;color:${tagColor}`}><em>{pr.tagline}</em></p>}
+                </div>
+              </div>
+              <div class="program-body">
+                <p class="lead">{pr.deskripsi}</p>
+
+                {pr.kompetensi.length > 0 && (
+                  <>
+                    <p class="sub-label">Kompetensi yang Dipelajari</p>
+                    <ul class="skill-list">
+                      {pr.kompetensi.map((sk) => (
+                        <li><Fragment set:html={renderIcon('check')} />{sk}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+
+                {pr.peluang.length > 0 && (
+                  <>
+                    <p class="sub-label">Peluang Kerja &amp; Ruang Berkarya</p>
+                    <div class="chips">
+                      {pr.peluang.map((jb) => <span>{jb}</span>)}
+                    </div>
+                  </>
+                )}
+
+                {pr.peluang_kuliah.length > 0 && (
+                  <>
+                    <p class="sub-label" style="margin-top:24px">Peluang Kuliah &amp; Studi Lanjut</p>
+                    <div class="chips">
+                      {pr.peluang_kuliah.map((kl) => <span>{kl}</span>)}
+                    </div>
+                  </>
+                )}
+
+                {pr.mitra_iduka.length > 0 && (
+                  <>
+                    <p class="sub-label" style="margin-top:24px">Peluang Kerja Mitra IDUKA</p>
+                    <div class="chips chips--mitra">
+                      {pr.mitra_iduka.map((mt) => <span>{mt}</span>)}
+                    </div>
+                  </>
+                )}
+
+                {(pr.highlight_judul || pr.highlight_teks) && (
+                  <div class="highlight-box">
+                    <Fragment set:html={renderIcon('ball')} />
+                    <div>
+                      <strong>{pr.highlight_judul}</strong>
+                      <p>{pr.highlight_teks}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <p class="eyebrow">{page.cta_eyebrow}</p>
+            <h2 id="cta-title" set:html={rich(page.cta_title)} />
+            <p>{page.cta_text}</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" id="cta-spmb-btn" href="/spmb">Info pendaftaran <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Halaman selanjutnya">
+      <div class="container">
+        <a class="next-page reveal" id="next-galeri" href="/galeri">
+          <div><small>Selanjutnya</small><strong>Pustaka Galeri &amp; Instagram</strong></div>
+          <span class="tile-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,106 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getIdentitas, reader } from '../lib/content';
+import { mapsEmbedUrl, mapsUrl, rich, safeUrl, whatsappUrl } from '../lib/format';
+import { renderIcon } from '../lib/icons';
+
+const id = await getIdentitas();
+const page = (await reader.singletons.kontakPage.read())!;
+const waUrl = whatsappUrl(id.whatsapp);
+---
+<BaseLayout title={page.meta_title} description={page.meta_description} activePage="kontak">
+  <main id="konten">
+    <section class="page-hero" data-watermark={page.hero_watermark}>
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb reveal" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Kontak</span></nav>
+        <p class="eyebrow reveal">{page.hero_eyebrow}</p>
+        <h1 class="reveal" data-delay="1" set:html={rich(page.hero_title)} />
+        <p class="reveal" data-delay="2">{page.hero_text}</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Informasi kontak">
+      <div class="container contact-grid">
+        <div class="contact-cards">
+          <article class="contact-card reveal">
+            <span class="icon-badge" set:html={renderIcon('pin')} />
+            <div>
+              <h2>Alamat Sekolah</h2>
+              <p>{id.address}</p>
+              <p style="margin-top:6px;font-size:13px;color:var(--muted)">NPSN: {id.npsn} · {id.yayasan}</p>
+            </div>
+          </article>
+
+          {id.email && (
+            <article class="contact-card reveal" data-delay="1">
+              <span class="icon-badge" set:html={renderIcon('mail')} />
+              <div>
+                <h2>Email Resmi</h2>
+                <a href={`mailto:${id.email}`} id="contact-email">{id.email}</a>
+              </div>
+            </article>
+          )}
+
+          {waUrl && (
+            <article class="contact-card reveal" data-delay="1">
+              <span class="icon-badge" set:html={renderIcon('phone')} />
+              <div>
+                <h2>Telepon / WhatsApp</h2>
+                <a href={waUrl} target={waUrl.startsWith('http') ? '_blank' : undefined} rel={waUrl.startsWith('http') ? 'noreferrer' : undefined}>{id.whatsapp}</a>
+              </div>
+            </article>
+          )}
+
+          <article class="contact-card reveal" data-delay="2">
+            <span class="icon-badge" set:html={renderIcon('share')} />
+            <div style="flex:1">
+              <h2>Media Sosial Resmi</h2>
+              <div class="social-list">
+                {id.instagram_url && (
+                  <a href={safeUrl(id.instagram_url)} target="_blank" rel="noreferrer" id="contact-instagram">
+                    <Fragment set:html={renderIcon('instagram')} />
+                    <span><small>Instagram</small><strong>{id.instagram_handle}</strong></span>
+                  </a>
+                )}
+                {id.facebook_url && (
+                  <a href={safeUrl(id.facebook_url)} target="_blank" rel="noreferrer" id="contact-facebook">
+                    <Fragment set:html={renderIcon('facebook')} />
+                    <span><small>Facebook</small><strong>{id.facebook_name}</strong></span>
+                  </a>
+                )}
+                {id.tiktok_url && (
+                  <a href={safeUrl(id.tiktok_url)} target="_blank" rel="noreferrer" id="contact-tiktok">
+                    <Fragment set:html={renderIcon('tiktok')} />
+                    <span><small>TikTok</small><strong>{id.tiktok_handle}</strong></span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="map-wrap reveal" data-delay="1">
+          <iframe title={`Peta lokasi ${id.site_name}`} src={mapsEmbedUrl(id.maps_query)} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="btn btn-primary" id="map-btn" href={mapsUrl(id.maps_query)} target="_blank" rel="noreferrer">Buka di Google Maps <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <p class="eyebrow">{page.cta_eyebrow}</p>
+            <h2 id="cta-title" set:html={rich(page.cta_title)} />
+            <p>{page.cta_text}</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" id="cta-spmb-btn" href="/spmb">Info pendaftaran <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

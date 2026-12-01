@@ -1,0 +1,242 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { activeSorted, getIdentitas, reader } from '../lib/content';
+import { assetUrl, num2, rich, safeUrl, youtubeId } from '../lib/format';
+import { renderIcon } from '../lib/icons';
+
+const id = await getIdentitas();
+const page = (await reader.singletons.galeriPage.read())!;
+
+const ytId = youtubeId(id.youtube_url);
+const prestasiStats = page.prestasi_stats.filter((x) => x.tampil !== false);
+const potretJuara = page.potret_juara.filter((x) => x.tampil !== false);
+const prestasiKat = activeSorted(await reader.collections.prestasiKategori.all());
+const prestasi = activeSorted(await reader.collections.prestasi.all());
+const dokKat = activeSorted(await reader.collections.dokumentasiKategori.all());
+const dokumentasi = activeSorted(await reader.collections.dokumentasi.all());
+const albums = activeSorted(await reader.collections.album.all());
+---
+<BaseLayout title={page.meta_title} description={page.meta_description} activePage="galeri">
+  <main id="konten">
+    <section class="page-hero" data-watermark={page.hero_watermark}>
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb reveal" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Galeri &amp; Prestasi</span></nav>
+        <p class="eyebrow reveal">{page.hero_eyebrow}</p>
+        <h1 class="reveal" data-delay="1" set:html={rich(page.hero_title)} />
+        <p class="reveal" data-delay="2">{page.hero_text}</p>
+      </div>
+    </section>
+
+    <nav class="subnav" aria-label="Bagian halaman galeri">
+      <div class="container subnav-inner">
+        <a href="#video">Video Profil</a>
+        <a href="#prestasi">Prestasi Siswa</a>
+        <a href="#dokumentasi">Dokumentasi Kegiatan</a>
+        <a href="#album">Album Lengkap</a>
+      </div>
+    </nav>
+
+    <!-- Video Profil -->
+    <section class="section section--dark on-dark" id="video" aria-labelledby="video-title">
+      <div class="container video-grid">
+        <div class="reveal">
+          <p class="eyebrow">{page.video_eyebrow}</p>
+          <h2 id="video-title" class="display" set:html={rich(page.video_title)} />
+          <p class="lead">{page.video_text}</p>
+          <ul class="video-points">
+            {page.video_points.map((pt, i) => (
+              <li><span aria-hidden="true">{num2(i + 1)}</span>{pt}</li>
+            ))}
+          </ul>
+          {ytId && (
+            <a class="link-arrow" href={`https://youtu.be/${ytId}`} target="_blank" rel="noreferrer">Buka di YouTube <span>↗</span></a>
+          )}
+        </div>
+        <div class="reveal" data-delay="1">
+          {ytId && (
+            <a
+              class="video-facade"
+              id="video-profil"
+              href={`https://youtu.be/${ytId}`}
+              target="_blank"
+              rel="noreferrer"
+              data-yt={ytId}
+              data-title={`Video Profil ${id.site_name}`}
+              aria-label={`Putar video profil ${id.site_name}`}
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`}
+                alt={`Cuplikan video profil ${id.site_name}`}
+                loading="lazy"
+                width="1280"
+                height="720"
+                onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${ytId}/hqdefault.jpg'`}
+              />
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>
+              <span class="video-label"><strong>{page.video_label}</strong><small>{page.video_sublabel}</small></span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Prestasi Siswa -->
+    <section class="section" id="prestasi" aria-labelledby="prestasi-title">
+      <div class="container">
+        <div class="section-head prestasi-head">
+          <div class="reveal">
+            <p class="eyebrow">{page.prestasi_eyebrow}</p>
+            <h2 id="prestasi-title" class="display" set:html={rich(page.prestasi_title)} />
+          </div>
+          <div class="prestasi-head-side reveal" data-delay="1">
+            <img class="owi-juara" src={assetUrl(page.prestasi_mascot)} alt={`Owi, maskot ${id.site_name}, memegang piala`} width="544" height="560" loading="lazy" />
+            <p>{page.prestasi_text}</p>
+          </div>
+        </div>
+
+        <div class="prestasi-stats reveal">
+          {prestasiStats.map((ps) => (
+            <div class:list={[{ 'is-accent': ps.accent }]}>
+              <strong>{ps.value}</strong>
+              <span>{ps.label}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="gallery-filter-tabs reveal" role="group" aria-label="Filter prestasi" data-filter-group="prestasi">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">{page.prestasi_all_label}</button>
+          {prestasiKat.map(({ slug, entry }) => (
+            <button type="button" class="filter-btn" data-filter={slug} aria-pressed="false">{entry.label}</button>
+          ))}
+        </div>
+
+        <div class="award-grid" data-filter-items="prestasi">
+          {prestasi.map(({ entry: aw }) => {
+            const rankClass = `award-rank${aw.gaya_peringkat ? ` award-rank--${aw.gaya_peringkat}` : ''}`;
+            const fotoUrl = assetUrl(aw.foto);
+            const caption = aw.caption || aw.judul;
+            const alt = aw.alt || aw.judul;
+            return (
+              <article class:list={['award-card', { 'award-card--featured': aw.featured }, 'reveal']} data-category={aw.kategori || ''}>
+                <button type="button" class="award-media" data-lightbox="prestasi" data-src={fotoUrl} data-caption={caption}>
+                  <img src={fotoUrl} alt={alt} loading="lazy" style={aw.posisi ? `object-position:${aw.posisi}` : undefined} />
+                  <span class="award-zoom" aria-hidden="true" set:html={renderIcon('zoom')} />
+                </button>
+                <div class="award-body">
+                  <div class="award-meta"><span class={rankClass}>{aw.peringkat}</span><span>{aw.meta}</span></div>
+                  <h3>{aw.judul}</h3>
+                  <p set:html={rich(aw.deskripsi)} />
+                  <div class="award-foot">
+                    <div class="award-tags">
+                      {aw.tags.map((tg) => <span>{tg}</span>)}
+                    </div>
+                    {aw.foto2 && (
+                      <button type="button" class="award-more" data-lightbox="prestasi" data-src={assetUrl(aw.foto2)} data-caption={aw.caption2 || aw.judul}>+1 foto</button>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {potretJuara.length > 0 && (
+          <div class="champion-wall reveal" aria-label="Potret siswa berprestasi">
+            <div class="champion-copy">
+              <p class="eyebrow">{page.champion_eyebrow}</p>
+              <h3 set:html={rich(page.champion_title)} />
+              <p>{page.champion_text}</p>
+            </div>
+            <div class="champion-strip">
+              {potretJuara.map((pj) => {
+                const pjSrc = assetUrl(pj.foto);
+                return (
+                  <button type="button" data-lightbox="juara" data-src={pjSrc} data-caption={pj.caption}>
+                    <img src={pjSrc} alt={pj.alt || pj.caption} loading="lazy" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Dokumentasi Kegiatan -->
+    <section class="section section--tint" id="dokumentasi" aria-labelledby="dokumentasi-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{page.dok_eyebrow}</p>
+            <h2 id="dokumentasi-title" class="display" set:html={rich(page.dok_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{page.dok_text}</p>
+        </div>
+
+        <div class="gallery-filter-tabs reveal" role="group" aria-label="Filter dokumentasi" data-filter-group="dokumentasi">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">{page.dok_all_label}</button>
+          {dokKat.map(({ slug, entry }) => (
+            <button type="button" class="filter-btn" data-filter={slug} aria-pressed="false">{entry.label}</button>
+          ))}
+        </div>
+
+        <div class="doc-masonry" data-filter-items="dokumentasi">
+          {dokumentasi.map(({ entry: dk }) => {
+            const dkSrc = assetUrl(dk.foto);
+            const dkCap = dk.caption || dk.judul;
+            return (
+              <button type="button" class="doc-item" data-category={dk.kategori || ''} data-lightbox="dokumentasi" data-src={dkSrc} data-caption={dkCap}>
+                <img src={dkSrc} alt={dk.alt || dkCap} loading="lazy" />
+                <span class="doc-cap"><small>{dk.label}</small><strong>{dk.judul}</strong></span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Album Lengkap -->
+    <section class="section" id="album" aria-labelledby="album-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{page.album_eyebrow}</p>
+            <h2 id="album-title" class="display" set:html={rich(page.album_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{page.album_text}</p>
+        </div>
+
+        <div class="album-grid reveal">
+          {albums.map(({ entry: al }) => (
+            <a class="album-link" href={safeUrl(al.url)} target="_blank" rel="noreferrer">
+              <span class="album-ico" aria-hidden="true">{al.ikon || '📁'}</span>
+              <span><strong>{al.judul}</strong><small>{al.keterangan}</small></span>
+              <span class="album-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-label="Halaman selanjutnya">
+      <div class="container">
+        <a class="next-page reveal" id="next-sambutan" href="/sambutan">
+          <div><small>Selanjutnya</small><strong>Sambutan &amp; Warga Sekolah</strong></div>
+          <span class="tile-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Pratinjau foto">
+    <button type="button" class="lightbox-close" data-lb="close" aria-label="Tutup">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lb="prev" aria-label="Foto sebelumnya">‹</button>
+    <figure>
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" data-lb="next" aria-label="Foto berikutnya">›</button>
+  </dialog>
+</BaseLayout>

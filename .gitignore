@@ -12,8 +12,15 @@ Desktop.ini
 *.cdr
 KEBUTUHAN FILE WEB SEKOLAH_/
 
-# CMS local config & database
-config.php
-storage/
+# Node / Astro / Vercel
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Legacy local tools
 tools/php/
 jalankan-lokal.bat

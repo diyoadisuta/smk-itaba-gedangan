@@ -1,0 +1,21 @@
+{
+  "redirects": [
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/profil.php", "destination": "/profil", "permanent": true },
+    { "source": "/profil.html", "destination": "/profil", "permanent": true },
+    { "source": "/program.php", "destination": "/program", "permanent": true },
+    { "source": "/program.html", "destination": "/program", "permanent": true },
+    { "source": "/galeri.php", "destination": "/galeri", "permanent": true },
+    { "source": "/galeri.html", "destination": "/galeri", "permanent": true },
+    { "source": "/sambutan.php", "destination": "/sambutan", "permanent": true },
+    { "source": "/sambutan.html", "destination": "/sambutan", "permanent": true },
+    { "source": "/kontak.php", "destination": "/kontak", "permanent": true },
+    { "source": "/kontak.html", "destination": "/kontak", "permanent": true },
+    { "source": "/spmb.php", "destination": "/spmb", "permanent": true },
+    { "source": "/spmb.html", "destination": "/spmb", "permanent": true },
+    { "source": "/admin", "destination": "/keystatic", "permanent": true },
+    { "source": "/admin/:path*", "destination": "/keystatic", "permanent": true },
+    { "source": "/install.php", "destination": "/", "permanent": true }
+  ]
+}
