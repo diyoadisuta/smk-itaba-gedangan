@@ -1,0 +1,97 @@
+{
+    "meta_title": "Galeri, Prestasi & Video Profil — SMK ITABA Gedangan",
+    "meta_description": "Video profil, prestasi siswa, dan dokumentasi kegiatan SMK ITABA Gedangan Sidoarjo: juara LKS, pencak silat Pagar Nusa, kunjungan industri, Hari Santri, pramuka, paskibra, dan karya siswa DKV & TKR.",
+    "hero_watermark": "GALERI",
+    "hero_eyebrow": "Video · Prestasi · Dokumentasi",
+    "hero_title": "Cerita, karya &<br><em>prestasi SMK ITABA.</em>",
+    "hero_text": "Tonton video profil sekolah, kenali deretan juara kebanggaan kami, dan telusuri dokumentasi kegiatan santri, praktik kejuruan, kunjungan industri, hingga ekstrakurikuler.",
+    "video_eyebrow": "Video Profil Sekolah",
+    "video_title": "Kenali SMK ITABA<br><em>dalam beberapa menit.</em>",
+    "video_text": "Lihat langsung suasana belajar, fasilitas, praktik DKV & TKR, serta budaya santri yang membentuk karakter siswa SMK ITABA Gedangan.",
+    "video_points": [
+        "Lingkungan & fasilitas sekolah",
+        "Praktik kejuruan DKV & TKR",
+        "Kegiatan santri & ekstrakurikuler"
+    ],
+    "video_label": "PROFIL SMK ITABA",
+    "video_sublabel": "YouTube · SMK ITABA SIDOARJO",
+    "prestasi_eyebrow": "Prestasi Siswa",
+    "prestasi_title": "Deretan juara<br><em>kebanggaan ITABA.</em>",
+    "prestasi_text": "Dari Lomba Kompetensi Siswa, festival kreatif, hingga gelanggang pencak silat — siswa SMK ITABA terus membuktikan bahwa karakter dan kompetensi bisa berjalan bersama.",
+    "prestasi_mascot": "/assets/img/owi-juara.webp",
+    "prestasi_all_label": "Semua Prestasi",
+    "champion_eyebrow": "Wajah-wajah juara",
+    "champion_title": "Setiap piala punya <em>cerita.</em>",
+    "champion_text": "Siswa DKV, TKR, dan pramuka SMK ITABA bersama piala yang mereka perjuangkan.",
+    "dok_eyebrow": "Dokumentasi Kegiatan",
+    "dok_title": "Momen belajar,<br><em>berkarya & bertumbuh.</em>",
+    "dok_text": "Klik foto untuk memperbesar. Gunakan kategori untuk menyaring kegiatan keagamaan, kunjungan industri, ekstrakurikuler, dan karya kejuruan.",
+    "dok_all_label": "Semua",
+    "album_eyebrow": "Album Lengkap",
+    "album_title": "Arsip foto<br><em>setiap kegiatan.</em>",
+    "album_text": "Ratusan foto resolusi penuh tersimpan rapi di Google Drive sekolah. Pilih album untuk melihat dan mengunduh dokumentasi lengkapnya.",
+    "prestasi_stats": [
+        {
+            "value": "9",
+            "label": "Catatan prestasi terdokumentasi",
+            "accent": false,
+            "tampil": true
+        },
+        {
+            "value": "2022–2025",
+            "label": "Rentang tahun kejuaraan",
+            "accent": false,
+            "tampil": true
+        },
+        {
+            "value": "3",
+            "label": "Bidang: kejuruan, olahraga, kepemudaan",
+            "accent": false,
+            "tampil": true
+        },
+        {
+            "value": "Juara 1",
+            "label": "LKS Kabupaten Sidoarjo & Kapolresta Cup",
+            "accent": true,
+            "tampil": true
+        }
+    ],
+    "potret_juara": [
+        {
+            "foto": "/assets/img/prestasi/juara-studio-1.webp",
+            "caption": "Siswa DKV, pramuka, dan TKR bersama piala kejuaraan",
+            "alt": "Tiga siswa SMK ITABA memegang piala bersama",
+            "tampil": true
+        },
+        {
+            "foto": "/assets/img/prestasi/juara-studio-2.webp",
+            "caption": "Siswa pramuka SMK ITABA dengan piala kejuaraan",
+            "alt": "Siswa berseragam pramuka memegang piala",
+            "tampil": true
+        },
+        {
+            "foto": "/assets/img/prestasi/juara-studio-3.webp",
+            "caption": "Siswi DKV SMK ITABA dengan piala kejuaraan",
+            "alt": "Siswi berseragam DKV memegang piala",
+            "tampil": true
+        },
+        {
+            "foto": "/assets/img/prestasi/juara-studio-4.webp",
+            "caption": "Siswa TKR SMK ITABA dengan piala kejuaraan",
+            "alt": "Siswa berseragam TKR memegang piala",
+            "tampil": true
+        },
+        {
+            "foto": "/assets/img/prestasi/juara-studio-5.webp",
+            "caption": "Siswi pramuka SMK ITABA dengan piala kejuaraan",
+            "alt": "Siswi berseragam pramuka memegang piala",
+            "tampil": true
+        },
+        {
+            "foto": "/assets/img/prestasi/juara-studio-6.webp",
+            "caption": "Siswa SMK ITABA berseragam batik sekolah dengan piala kejuaraan",
+            "alt": "Siswa berseragam batik sekolah memegang piala",
+            "tampil": true
+        }
+    ]
+}

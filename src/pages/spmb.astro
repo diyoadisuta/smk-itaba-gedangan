@@ -1,0 +1,314 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getIdentitas, reader } from '../lib/content';
+import { assetUrl, mapsUrl, num2, rich, safeUrl } from '../lib/format';
+import { renderIcon } from '../lib/icons';
+
+const id = await getIdentitas();
+const spmb = (await reader.singletons.spmb.read())!;
+
+const gelombang = spmb.gelombang.filter((x) => x.tampil !== false);
+const biaya = spmb.biaya.filter((x) => x.tampil !== false);
+const syarat = spmb.syarat.filter((x) => x.tampil !== false);
+const formUrl = safeUrl(id.spmb_form_url);
+const brosurFile = assetUrl(spmb.brosur_file);
+const brosurImg1 = assetUrl(spmb.brosur_img1);
+const brosurImg2 = assetUrl(spmb.brosur_img2);
+---
+<BaseLayout title={spmb.meta_title} description={spmb.meta_description} activePage="spmb" bodyClass="spmb-page">
+  <main id="konten">
+    <section class="page-hero" data-watermark={spmb.hero_watermark}>
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb reveal" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">{id.spmb_label}</span></nav>
+        <p class="eyebrow reveal">{spmb.hero_eyebrow}</p>
+        <h1 class="reveal" data-delay="1" set:html={rich(spmb.hero_title)} />
+        <p class="reveal" data-delay="2">{spmb.hero_text}</p>
+        <div class="hero-actions reveal" data-delay="3">
+          {formUrl && (
+            <a class="btn btn-lime" id="hero-form-btn" href={formUrl} target="_blank" rel="noreferrer">{spmb.hero_button} <span class="arrow">↗</span></a>
+          )}
+          {(brosurImg1 || brosurFile) && (
+            <a class="btn btn-ghost" href="#brosur">Lihat &amp; unduh brosur <span class="arrow">↓</span></a>
+          )}
+        </div>
+      </div>
+      {spmb.badge_image && (
+        <img class="spmb-badge-img reveal" src={assetUrl(spmb.badge_image)} alt={`Lencana ${id.spmb_label}`} loading="lazy" />
+      )}
+    </section>
+
+    <nav class="subnav" aria-label="Navigasi halaman SPMB">
+      <div class="container subnav-inner">
+        <a href="#jadwal" class="active">Jadwal</a>
+        <a href="#biaya">Biaya</a>
+        <a href="#unggulan">Beasiswa &amp; Unggulan</a>
+        <a href="#syarat">Persyaratan</a>
+        {(brosurImg1 || brosurImg2 || brosurFile) && <a href="#brosur">Brosur</a>}
+        <a href="#daftar">Daftar &amp; bertanya</a>
+        <a href="#lokasi">Sekretariat</a>
+      </div>
+    </nav>
+
+    <!-- Jadwal -->
+    <section class="section" id="jadwal" aria-labelledby="jadwal-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{spmb.jadwal_eyebrow}</p>
+            <h2 id="jadwal-title" class="display" set:html={rich(spmb.jadwal_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{spmb.jadwal_text}</p>
+        </div>
+        <div class="round-grid">
+          {gelombang.map((gl, i) => (
+            <article class:list={['round', { 'round--featured': gl.featured }, 'reveal']} data-delay={i % 3 ? String(i % 3) : undefined}>
+              <span class="round-index">{num2(i + 1)}</span>
+              <span class:list={['icon-badge', { 'icon-badge--lime': gl.featured }]} set:html={renderIcon('calendar')} />
+              <p class="round-label">{gl.label}</p>
+              <strong>{gl.tanggal}</strong>
+              {gl.keterangan && <small>{gl.keterangan}</small>}
+              {(gl.testing || gl.daftar_ulang) && (
+                <dl class="round-meta">
+                  {gl.testing && <div><dt>Testing</dt><dd>{gl.testing}</dd></div>}
+                  {gl.daftar_ulang && <div><dt>Daftar Ulang</dt><dd>{gl.daftar_ulang}</dd></div>}
+                </dl>
+              )}
+            </article>
+          ))}
+        </div>
+
+        {(spmb.jadwal_jam || spmb.jadwal_catatan) && (
+          <div class="schedule-bar reveal">
+            {spmb.jadwal_jam && (
+              <div class="schedule-bar-item">
+                <span class="icon-badge icon-badge--lime" set:html={renderIcon('calendar')} />
+                <div>
+                  <small>Hari &amp; Jam Pelayanan</small>
+                  <strong>{spmb.jadwal_jam}</strong>
+                </div>
+              </div>
+            )}
+            {spmb.jadwal_catatan && (
+              <p class="schedule-bar-note"><Fragment set:html={renderIcon('info')} /><span>{spmb.jadwal_catatan}</span></p>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Biaya -->
+    <section class="section section--dark on-dark" id="biaya" aria-labelledby="biaya-title">
+      <div class="container cost-grid">
+        <div class="reveal">
+          <p class="eyebrow">{spmb.biaya_eyebrow}</p>
+          <h2 id="biaya-title" class="display" set:html={rich(spmb.biaya_title)} />
+          <p class="lead">{spmb.biaya_text}</p>
+        </div>
+        <div class="cost-list reveal" data-delay="1">
+          {biaya.map((by) => (
+            <div class="cost-row"><span>{by.item}</span><strong>{by.nominal}</strong></div>
+          ))}
+          {spmb.biaya_cakupan && <p set:html={rich(spmb.biaya_cakupan)} />}
+          {spmb.biaya_spp && (
+            <p class="spp-note"><Fragment set:html={renderIcon('info')} /><span>{spmb.biaya_spp}</span></p>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Beasiswa & Program Unggulan -->
+    {(spmb.beasiswa_list.length > 0 || spmb.prog_unggulan_list.length > 0) && (
+      <section class="section section--tint" id="unggulan" aria-labelledby="unggulan-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="reveal">
+              <p class="eyebrow">{spmb.unggulan_eyebrow}</p>
+              <h2 id="unggulan-title" class="display" set:html={rich(spmb.unggulan_title)} />
+            </div>
+            <p class="reveal" data-delay="1">{spmb.unggulan_text}</p>
+          </div>
+
+          <div class="ekskul-category-grid">
+            {spmb.beasiswa_list.length > 0 && (
+              <article class="ekskul-category reveal">
+                <div>
+                  <div class="ekskul-cat-head">
+                    <span class="icon-badge icon-badge--lime" set:html={renderIcon('medal')} />
+                    <div>
+                      <h3>{spmb.beasiswa_judul}</h3>
+                      <p>{spmb.beasiswa_sub}</p>
+                    </div>
+                  </div>
+                  <ul class="skill-list skill-list--single" style="margin-top:20px;margin-bottom:0">
+                    {spmb.beasiswa_list.map((bs) => (
+                      <li><Fragment set:html={renderIcon('check')} />{bs}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            )}
+
+            {spmb.prog_unggulan_list.length > 0 && (
+              <article class="ekskul-category reveal" data-delay="1">
+                <div>
+                  <div class="ekskul-cat-head">
+                    <span class="icon-badge icon-badge--lime" set:html={renderIcon('star')} />
+                    <div>
+                      <h3>{spmb.prog_unggulan_judul}</h3>
+                      <p>{spmb.prog_unggulan_sub}</p>
+                    </div>
+                  </div>
+                  <ul class="skill-list skill-list--single" style="margin-top:20px;margin-bottom:0">
+                    {spmb.prog_unggulan_list.map((pu) => (
+                      <li><Fragment set:html={renderIcon('check')} />{pu}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Persyaratan -->
+    <section class="section" id="syarat" aria-labelledby="syarat-title">
+      <div class="container req-grid">
+        <div class="reveal">
+          <p class="eyebrow">{spmb.syarat_eyebrow}</p>
+          <h2 id="syarat-title" class="display" set:html={rich(spmb.syarat_title)} />
+          <p>{spmb.syarat_text}</p>
+          {formUrl && (
+            <a class="link-arrow" href={formUrl} target="_blank" rel="noreferrer">Buka formulir online <span>↗</span></a>
+          )}
+        </div>
+        <ol class="req-list">
+          {syarat.map((sy, i) => (
+            <li class="reveal"><span>{num2(i + 1)}</span><p>{sy.teks}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Brosur Resmi -->
+    {(brosurImg1 || brosurImg2 || brosurFile) && (
+      <section class="section section--tint" id="brosur" aria-labelledby="brosur-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="reveal">
+              <p class="eyebrow">{spmb.brosur_eyebrow}</p>
+              <h2 id="brosur-title" class="display" set:html={rich(spmb.brosur_title)} />
+            </div>
+            <div class="reveal" data-delay="1">
+              <p>{spmb.brosur_text}</p>
+              {brosurFile && (
+                <div style="margin-top:16px">
+                  <a class="btn btn-primary" href={brosurFile} download="Brosur-SPMB-SMK-ITABA.pdf" target="_blank" rel="noreferrer">
+                    {spmb.brosur_btn || 'Unduh Brosur SPMB (PDF)'} <span class="arrow">↓</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div class="brochure-grid">
+            {brosurImg1 && (
+              <figure class="brochure-card reveal">
+                <button type="button" class="brochure-media" data-lightbox="brosur" data-src={brosurImg1} data-caption={`Brosur Resmi ${id.spmb_label} — Halaman 1 (Jadwal, Biaya, Fasilitas, Ekskul & Prestasi)`}>
+                  <img src={brosurImg1} alt={`Brosur ${id.spmb_label} Halaman 1`} loading="lazy" width="1800" height="1273" />
+                  <span class="award-zoom" aria-hidden="true" set:html={renderIcon('zoom')} />
+                </button>
+                <figcaption>
+                  <div>
+                    <small>Halaman 1 · Bagian Depan</small>
+                    <strong>Jadwal, Biaya, Fasilitas, Ekskul &amp; Prestasi</strong>
+                  </div>
+                  <a href={brosurImg1} download="Brosur-SPMB-SMK-ITABA-Hal-1.webp">Unduh gambar ↓</a>
+                </figcaption>
+              </figure>
+            )}
+
+            {brosurImg2 && (
+              <figure class="brochure-card reveal" data-delay="1">
+                <button type="button" class="brochure-media" data-lightbox="brosur" data-src={brosurImg2} data-caption={`Brosur Resmi ${id.spmb_label} — Halaman 2 (Program Keahlian DKV & TKR, Beasiswa, Program Unggulan & Syarat Pendaftaran)`}>
+                  <img src={brosurImg2} alt={`Brosur ${id.spmb_label} Halaman 2`} loading="lazy" width="1800" height="1273" />
+                  <span class="award-zoom" aria-hidden="true" set:html={renderIcon('zoom')} />
+                </button>
+                <figcaption>
+                  <div>
+                    <small>Halaman 2 · Bagian Belakang</small>
+                    <strong>Program Keahlian, Beasiswa, Mitra IDUKA &amp; Syarat</strong>
+                  </div>
+                  <a href={brosurImg2} download="Brosur-SPMB-SMK-ITABA-Hal-2.webp">Unduh gambar ↓</a>
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- QR -->
+    <section class="section section--dark on-dark" id="daftar" aria-labelledby="daftar-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{spmb.daftar_eyebrow}</p>
+            <h2 id="daftar-title" class="display" set:html={rich(spmb.daftar_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{spmb.daftar_text}</p>
+        </div>
+        <div class="qr-grid">
+          <article class="qr-card reveal">
+            <img src={assetUrl(spmb.qr_form)} alt={`QR code formulir pendaftaran ${id.spmb_label}`} loading="lazy" />
+            <div>
+              <span>{spmb.qr_form_label}</span>
+              <strong>{spmb.qr_form_title}</strong>
+              {formUrl && <a href={formUrl} target="_blank" rel="noreferrer">Atau buka formulir online ↗</a>}
+            </div>
+          </article>
+          <article class="qr-card reveal" data-delay="1">
+            <img src={assetUrl(spmb.qr_admin)} alt="QR code untuk menghubungi admin SPMB" loading="lazy" />
+            <div>
+              <span>{spmb.qr_admin_label}</span>
+              <strong>{spmb.qr_admin_title}</strong>
+              <small>{spmb.qr_admin_text}</small>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekretariat -->
+    <section class="section section--tint" id="lokasi" aria-labelledby="lokasi-title">
+      <div class="container">
+        <div class="location-band reveal">
+          <div>
+            <p class="eyebrow">{spmb.lokasi_eyebrow}</p>
+            <h2 id="lokasi-title" class="display" set:html={rich(spmb.lokasi_title)} />
+          </div>
+          <div>
+            <p><strong>Lokasi Sekretariat:</strong> {id.address}.</p>
+            {spmb.ketua_panitia && (
+              <p style="font-size:13.5px;color:var(--forest-2);font-weight:600;margin-bottom:12px">{spmb.ketua_panitia}</p>
+            )}
+            <a class="link-arrow" href={mapsUrl(id.maps_query)} target="_blank" rel="noreferrer">Lihat petunjuk lokasi di Google Maps <span>↗</span></a>
+            {spmb.lokasi_note && <small>{spmb.lokasi_note}</small>}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Pratinjau brosur">
+    <button type="button" class="lightbox-close" data-lb="close" aria-label="Tutup">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lb="prev" aria-label="Halaman sebelumnya">‹</button>
+    <figure>
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" data-lb="next" aria-label="Halaman berikutnya">›</button>
+  </dialog>
+</BaseLayout>

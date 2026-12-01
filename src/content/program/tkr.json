@@ -1,0 +1,51 @@
+{
+    "nama": "Teknik Kendaraan Ringan",
+    "singkatan": "TKR",
+    "kode": "02 / TEKNOLOGI OTOMOTIF",
+    "gaya": "tkr",
+    "icon": "wrench",
+    "simbol": "⌁",
+    "tagline": "“Terampil Menguasai Teknologi Otomotif, Siap Kerja dan Berkarier Global”",
+    "ringkasan": "Kuasai perawatan mesin, kelistrikan, diagnosis kendaraan ringan, dan raih peluang karier hingga perusahaan otomotif Jepang.",
+    "deskripsi": "Program keahlian yang membekali peserta didik dengan keterampilan dalam perawatan, perbaikan, diagnosis, dan pemeliharaan kendaraan ringan serta teknologi otomotif modern.",
+    "kompetensi": [
+        "Perbaikan & perawatan sistem injeksi diesel",
+        "Perbaikan unit kopling & sistem starter",
+        "Perawatan & perbaikan sepeda motor",
+        "Perbaikan transmisi & sistem AC kendaraan",
+        "Sistem kelistrikan, chassis & diagnosis kerusakan",
+        "Penerapan K3 dan budaya industri"
+    ],
+    "peluang": [
+        "Teknisi Kendaraan Ringan",
+        "Modifikator Kendaraan Ringan",
+        "Operator Alat Berat",
+        "Staff Kapal Pesiar",
+        "Service Advisor & Teknisi Bengkel Resmi",
+        "Wiraswasta Bidang Otomotif"
+    ],
+    "peluang_kuliah": [
+        "Teknologi Mekanika Otomotif",
+        "Pendidikan Teknik Mesin",
+        "Teknologi Otomotif",
+        "Teknik Mesin",
+        "Teknik K3",
+        "Teknik Industri",
+        "Teknik Otomotif"
+    ],
+    "mitra_iduka": [
+        "Agrinesia",
+        "Polygon",
+        "Auto 2000",
+        "Aspira",
+        "PT. Astra Honda Motor (AHM)",
+        "Asri Motor",
+        "Angkasa Pura Airports",
+        "Arista",
+        "B&D Transformer"
+    ],
+    "highlight_judul": "Peluang Magang & Karier di Perusahaan Otomotif Jepang",
+    "highlight_teks": "Lulusan TKR memiliki akses peluang magang ke Jepang dan mengembangkan karier hingga bekerja di perusahaan otomotif Jepang melalui program kemitraan dan seleksi yang tersedia.",
+    "urutan": 20,
+    "tampil": true
+}

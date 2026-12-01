@@ -1,0 +1,301 @@
+{
+    "hero_image": "/assets/img/gedung.webp",
+    "meta_title": "Profil, Fasilitas & Ekskul — SMK ITABA Gedangan",
+    "meta_description": "Profil SMK ITABA (SMK Islam Tarbiyatul Badriyah) Gedangan, Sidoarjo: Fasilitas lengkap ber-AC, 15 ekskul & komunitas belajar, nilai pesantren, dan akreditasi.",
+    "hero_watermark": "PROFIL",
+    "hero_eyebrow": "Pendidikan yang menyiapkan kehidupan",
+    "hero_title": "Profil <em>SMK ITABA.</em>",
+    "hero_text": "SMK Islam Tarbiyatul Badriyah (NPSN: 69852106) — Didukung gedung 3 lantai terakreditasi, fasilitas modern ber-AC, serta beragam ekskul dan komunitas belajar pengembangan bakat siswa.",
+    "tentang_eyebrow": "01 — Tentang kami",
+    "tentang_title": "Tempat tumbuhnya<br><em>keahlian dan karakter.</em>",
+    "tentang_lead": "SMK ITABA (Sekolah Menengah Kejuruan Islam Tarbiyatul Badriyah) memadukan pendidikan kejuruan, nilai-nilai keislaman, dan pembentukan karakter dalam lingkungan belajar yang dekat dengan kehidupan nyata.",
+    "tentang_body": "Berdiri sejak 2010 di bawah naungan Yayasan Al Badriyah Al Mustofa, kami hadir dengan semangat untuk memberikan pendidikan yang tidak hanya berorientasi pada penguasaan ilmu pengetahuan dan keterampilan kejuruan, tetapi juga mengutamakan akhlak, kedisiplinan, dan etos kerja.\n\nSebagai lembaga pendidikan yang berakar pada nilai-nilai pondok pesantren, SMK ITABA mendampingi setiap peserta didik agar memiliki kompetensi kuat, berakhlak mulia, percaya diri, dan siap bersaing di dunia industri hingga tingkat internasional.",
+    "fact_caption": "Tahun berdiri",
+    "pembiasaan_eyebrow": "02 — Karakter & Nilai Pesantren",
+    "pembiasaan_title": "Pembiasaan pagi<br><em>membentuk akhlak mulia.</em>",
+    "pembiasaan_text": "Setiap pagi sebelum kegiatan belajar mengajar dimulai pukul 08.10 WIB, peserta didik dibiasakan mengawali hari dengan ibadah dan pembinaan rohani.",
+    "nilai_eyebrow": "03 — Nilai Utama",
+    "nilai_title": "Berkarakter, inovatif,<br><em>kompetitif.</em>",
+    "nilai_text": "Pendidikan kejuruan berjalan berdampingan dengan pembiasaan keagamaan dan pembentukan akhlak.",
+    "fasilitas_eyebrow": "04 — Sarana & Prasarana",
+    "fasilitas_title": "Fasilitas belajar<br><em>lengkap & modern.</em>",
+    "fasilitas_text": "Menunjang proses belajar teori dan praktik siswa dalam lingkungan yang nyaman, bersih, representatif, serta terakreditasi.",
+    "fasilitas_badge_big": "3 Lantai",
+    "fasilitas_badge_small": "Terakreditasi",
+    "fasilitas_lead": "Gedung SMK ITABA yang terletak di kawasan pendidikan Desa Tebel Gedangan terdiri dari <strong>3 lantai</strong> dan mempunyai ruang kelas untuk <em>Teori dan Praktek siswa</em>. Ruang yang nyaman dan lingkungan yang bersih akan membuat para siswa terhindar dari kejenuhan, serta telah <strong>TERAKREDITASI</strong>.",
+    "ekskul_eyebrow": "05 — Bakat & Minat Siswa",
+    "ekskul_title": "Ekskul & komunitas<br><em>belajar kreatif.</em>",
+    "ekskul_text": "SMK ITABA menyediakan beragam wadah kegiatan ekstrakurikuler dan komunitas belajar untuk mengasah bakat, teknologi, kepemimpinan, dan potensi diri siswa.",
+    "sejarah_image": "/assets/img/gedung.webp",
+    "sejarah_tag": "TEBEL · GEDANGAN · SIDOARJO",
+    "sejarah_eyebrow": "06 — Akar dan arah",
+    "sejarah_title": "Berangkat dari nilai.<br><em>Bertumbuh bersama zaman.</em>",
+    "sejarah_body": "SMK ITABA (Sekolah Menengah Kejuruan Islam Tarbiyatul Badriyah) didirikan pada tahun 2010 oleh KH. Badrul Munir, M.Pd.I. (Alm.) dan kepemimpinan yayasan kini dilanjutkan oleh putra beliau, yakni <strong>Gus Anwaruddin</strong>, di bawah naungan <strong>Yayasan Al Badriyah Al Mustofa</strong>.\n\nPendidikan kejuruan berjalan berdampingan dengan pembiasaan keagamaan dan pembentukan akhlak mulia. Melalui program keahlian Desain Komunikasi Visual (DKV) dan Teknik Kendaraan Ringan (TKR), sekolah terus mengembangkan kurikulum yang aplikatif, relevan dengan kebutuhan dunia usaha dan dunia industri (DUDI), serta membuka akses kemitraan internasional.",
+    "sejarah_quote": "“Membangun Kompetensi, Membentuk Karakter, Menyiapkan Masa Depan.”",
+    "marquee": [
+        "Berkarakter",
+        "Inovatif",
+        "Kompetitif"
+    ],
+    "fakta": [
+        {
+            "label": "Status",
+            "nilai": "Telah TERAKREDITASI",
+            "tampil": true
+        },
+        {
+            "label": "NPSN Resmi",
+            "nilai": "69852106",
+            "tampil": true
+        },
+        {
+            "label": "Nama Resmi",
+            "nilai": "SMK Islam Tarbiyatul Badriyah",
+            "tampil": true
+        },
+        {
+            "label": "Naungan",
+            "nilai": "Yayasan Al Badriyah Al Mustofa",
+            "tampil": true
+        },
+        {
+            "label": "Pendiri",
+            "nilai": "KH. Badrul Munir, M.Pd.I. (Alm.)",
+            "tampil": true
+        },
+        {
+            "label": "Pimpinan Yayasan",
+            "nilai": "Gus Anwaruddin",
+            "tampil": true
+        },
+        {
+            "label": "Lokasi",
+            "nilai": "Tebel · Gedangan · Sidoarjo",
+            "tampil": true
+        }
+    ],
+    "rutinitas": [
+        {
+            "waktu": "Pagi Hari",
+            "judul": "Sholat Dhuha Berjamaah",
+            "deskripsi": "Membangun kedisiplinan spiritual dan menanamkan kebiasaan mendekatkan diri kepada Allah SWT sebelum memulai seluruh aktivitas belajar.",
+            "tampil": true
+        },
+        {
+            "waktu": "Pagi Hari",
+            "judul": "Yasin & Tahlil Bersama",
+            "deskripsi": "Melestarikan tradisi keagamaan Ahlussunnah wal Jama'ah untuk memupuk kebersamaan, ketenangan jiwa, serta mendoakan kebaikan bagi sesama.",
+            "tampil": true
+        },
+        {
+            "waktu": "Pukul 08.10 WIB",
+            "judul": "Mengaji & Masuk Kelas",
+            "deskripsi": "Tadarus Al-Qur'an dilanjutkan pembelajaran mata pelajaran umum serta praktik produktif kejuruan di bengkel dan lab komputer.",
+            "tampil": true
+        }
+    ],
+    "nilai": [
+        {
+            "judul": "Kompetensi",
+            "icon": "medal",
+            "deskripsi": "Belajar melalui teori mendalam dan praktik nyata sesuai standar kebutuhan industri kerja.",
+            "tampil": true
+        },
+        {
+            "judul": "Karakter",
+            "icon": "shield-check",
+            "deskripsi": "Disiplin, tanggung jawab, kepedulian sosial, dan pembinaan akhlak berlandaskan nilai keislaman.",
+            "tampil": true
+        },
+        {
+            "judul": "Masa Depan",
+            "icon": "compass",
+            "deskripsi": "Siap bekerja di industri, siap berwirausaha mandiri, serta mampu bersaing hingga kancah internasional.",
+            "tampil": true
+        }
+    ],
+    "fasilitas": [
+        {
+            "nama": "Guru Berkualitas",
+            "keterangan": "Kualifikasi S1 s.d S3 sesuai keahlian",
+            "icon": "graduation",
+            "tampil": true
+        },
+        {
+            "nama": "Lab. Komputer Full AC",
+            "keterangan": "Praktik digital & software modern",
+            "icon": "monitor",
+            "tampil": true
+        },
+        {
+            "nama": "Lab. Multimedia Full AC",
+            "keterangan": "Editing video, foto, & animasi DKV",
+            "icon": "video",
+            "tampil": true
+        },
+        {
+            "nama": "Perpustakaan Sekolah",
+            "keterangan": "Koleksi buku kejuruan & referensi",
+            "icon": "book",
+            "tampil": true
+        },
+        {
+            "nama": "Gedung Representative",
+            "keterangan": "Bangunan 3 lantai yang representatif",
+            "icon": "building",
+            "tampil": true
+        },
+        {
+            "nama": "Free Wi-Fi 24 Jam",
+            "keterangan": "Internet berkecepatan Up to 120 Mbps",
+            "icon": "wifi",
+            "tampil": true
+        },
+        {
+            "nama": "Kemitraan DUDI",
+            "keterangan": "Kerja sama dunia usaha & industri",
+            "icon": "users",
+            "tampil": true
+        },
+        {
+            "nama": "Ruang Kelas Full AC",
+            "keterangan": "Suasana belajar sejuk & kondusif",
+            "icon": "snow",
+            "tampil": true
+        },
+        {
+            "nama": "Lapangan Olahraga",
+            "keterangan": "Fasilitas futsal, bulu tangkis, dll",
+            "icon": "ball",
+            "tampil": true
+        },
+        {
+            "nama": "Koperasi Siswa",
+            "keterangan": "Layanan kebutuhan & perlengkapan",
+            "icon": "cart",
+            "tampil": true
+        },
+        {
+            "nama": "Asrama Ponpes & Musholla",
+            "keterangan": "Sarana ibadah & pondok pesantren",
+            "icon": "mosque",
+            "tampil": true
+        },
+        {
+            "nama": "Unit Produksi & Jasa",
+            "keterangan": "Wadah wirausaha karya kejuruan siswa",
+            "icon": "box",
+            "tampil": true
+        },
+        {
+            "nama": "Bengkel Otomotif",
+            "keterangan": "Praktik mesin, kelistrikan & servis TKR",
+            "icon": "wrench",
+            "tampil": true
+        },
+        {
+            "nama": "Rumah Produksi Kreatif",
+            "keterangan": "Studio karya & project riil DKV",
+            "icon": "brush",
+            "tampil": true
+        }
+    ],
+    "ekskul": [
+        {
+            "judul": "Teknologi & Kreatif Digital",
+            "subjudul": "Eksplorasi software, robotik & multimedia",
+            "icon": "terminal",
+            "aksen": true,
+            "daftar": [
+                {
+                    "nama": "Robotika & Virtual Metavers",
+                    "tag": "Tech"
+                },
+                {
+                    "nama": "Animasi Game 2D/3D",
+                    "tag": "Game Dev"
+                },
+                {
+                    "nama": "Video & Fotografi",
+                    "tag": "Media"
+                },
+                {
+                    "nama": "Desain Grafis",
+                    "tag": "Creative"
+                },
+                {
+                    "nama": "TEAM DIGITABA",
+                    "tag": "Komunitas"
+                }
+            ],
+            "tampil": true
+        },
+        {
+            "judul": "Olahraga & Bela Diri",
+            "subjudul": "Kesehatan fisik, sportivitas & seni silat",
+            "icon": "ball",
+            "aksen": true,
+            "daftar": [
+                {
+                    "nama": "Futsal",
+                    "tag": "Olahraga"
+                },
+                {
+                    "nama": "Bulu Tangkis",
+                    "tag": "Olahraga"
+                },
+                {
+                    "nama": "Pencak Silat Pagar Nusa",
+                    "tag": "Bela Diri Tradisi"
+                }
+            ],
+            "tampil": true
+        },
+        {
+            "judul": "Kepemimpinan, Seni & Bahasa",
+            "subjudul": "Membentuk karakter, wawasan & kepercayaan diri",
+            "icon": "star",
+            "aksen": false,
+            "daftar": [
+                {
+                    "nama": "Pramuka",
+                    "tag": "Wajib / Karakter"
+                },
+                {
+                    "nama": "Teater",
+                    "tag": "Seni Peran"
+                },
+                {
+                    "nama": "DEKADE TEAM",
+                    "tag": "Komunitas Kreasi"
+                },
+                {
+                    "nama": "English Conversation",
+                    "tag": "Bahasa Global"
+                }
+            ],
+            "tampil": true
+        },
+        {
+            "judul": "Sosial, Alam & Keahlian",
+            "subjudul": "Kepedulian sosial, lingkungan hidup & skill nyata",
+            "icon": "shield",
+            "aksen": false,
+            "daftar": [
+                {
+                    "nama": "Pencinta Alam SMK ITABA (SEMKIPALA)",
+                    "tag": "Petualang Alam"
+                },
+                {
+                    "nama": "Peduli Lingkungan Masyarakat",
+                    "tag": "Aksi Sosial"
+                },
+                {
+                    "nama": "Mengemudi",
+                    "tag": "Life Skill Praktis"
+                }
+            ],
+            "tampil": true
+        }
+    ]
+}

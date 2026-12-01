@@ -1,0 +1,68 @@
+{
+    "meta_title": "SMK ITABA — Berkarakter, Inovatif, Kompetitif",
+    "meta_description": "Website resmi SMK ITABA (SMK Islam Tarbiyatul Badriyah) Gedangan, Sidoarjo. Kenali program keahlian DKV dan TKR, fasilitas ber-AC, ekskul, dan SPMB 2027/2028.",
+    "hero_image": "/assets/img/gedung.webp",
+    "hero_eyebrow": "SMK Islam Tarbiyatul Badriyah · Sidoarjo",
+    "hero_title": "Belajar dengan makna.<br><em>Berkarya untuk masa depan.</em>",
+    "hero_lede": "Membangun kompetensi kejuruan DKV & TKR, membentuk karakter santri, dan menyiapkan generasi yang siap kerja, berwirausaha, serta bersaing global.",
+    "hero_values": [
+        "Berkarakter",
+        "Inovatif",
+        "Kompetitif"
+    ],
+    "hero_card_title": "Langkah pertamamu dimulai di sini.",
+    "hero_card_subtitle": "Penerimaan Siswa Baru · Tahun Ajaran 2027/2028",
+    "tentang_image": "/assets/img/gedung.webp",
+    "tentang_tag": "TEBEL · GEDANGAN · SIDOARJO",
+    "tentang_eyebrow": "Tentang kami",
+    "tentang_title": "Tempat tumbuhnya<br><em>keahlian dan karakter.</em>",
+    "tentang_lead": "SMK ITABA memadukan pendidikan kejuruan, nilai-nilai keislaman, dan pembiasaan ibadah harian dalam lingkungan belajar yang dekat dengan kehidupan nyata.",
+    "tentang_text": "Berdiri sejak 2010 di bawah naungan Yayasan Al Badriyah Al Mustofa, kami mendampingi siswa mengembangkan kompetensi kejuruan, akhlak mulia, dan rasa percaya diri untuk menapaki dunia kerja maupun berwirausaha mandiri.",
+    "program_eyebrow": "Temukan bidangmu",
+    "program_title": "Dua jalur keahlian.<br><em>Banyak kemungkinan.</em>",
+    "program_text": "Bangun kemampuan aplikatif yang relevan dengan industri kreatif dan otomotif modern, lengkap dengan peluang karier global.",
+    "fasilitas_eyebrow": "Lingkungan Belajar Unggul",
+    "fasilitas_title": "Fasilitas modern &<br><em>komunitas kreatif.</em>",
+    "fasilitas_text": "Didukung gedung 3 lantai terakreditasi di kawasan pendidikan Desa Tebel Gedangan, laboratorium full AC, dan 15 pilihan ekstrakurikuler.",
+    "fas_card_badge": "14 Fasilitas Sekolah",
+    "fas_card_title": "Sarana Belajar Lengkap & Terakreditasi",
+    "fas_card_text": "Kelas dan laboratorium komputer/multimedia Full AC, Wi-Fi gratis 24 jam (up to 120 Mbps), bengkel otomotif, rumah produksi DKV, lapangan olahraga, hingga asrama pondok pesantren & musholla.",
+    "eks_card_badge": "15 Ekskul & Komunitas",
+    "eks_card_title": "Wadah Bakat, Teknologi & Karakter",
+    "eks_card_text": "Kembangkan potensi melalui Robotika & Virtual Metavers, Animasi Game 2D/3D, Video & Fotografi, Pencak Silat Pagar Nusa, Futsal, Bulu Tangkis, Pramuka, Teater, hingga SEMKIPALA.",
+    "sambutan_eyebrow": "Pesan kepala sekolah",
+    "sambutan_quote": "Kami berkomitmen menyelenggarakan pendidikan yang memadukan kompetensi kejuruan, pendidikan karakter, dan nilai-nilai keislaman, sehingga mampu melahirkan lulusan yang siap menghadapi dunia kerja serta tantangan global.",
+    "video_eyebrow": "Video & Prestasi Terbaru",
+    "video_title": "Profil sekolah &<br><em>kebanggaan kami.</em>",
+    "video_text": "Tonton video profil resmi SMK ITABA dan lihat sebagian prestasi siswa di ajang LKS Kabupaten Sidoarjo hingga kejuaraan pencak silat.",
+    "video_label": "PROFIL SMK ITABA",
+    "cta_eyebrow": "SPMB · Tahun Ajaran 2027/2028",
+    "cta_title": "Mari bertumbuh <em>bersama.</em>",
+    "cta_text": "Pilih bidang keahlian DKV atau TKR, siapkan berkas, dan bergabung bersama keluarga besar SMK ITABA.",
+    "stats": [
+        {
+            "value": "2010",
+            "label": "Tahun berdiri · Yayasan Al Badriyah Al Mustofa",
+            "accent": false,
+            "tampil": true
+        },
+        {
+            "value": "69852106",
+            "label": "NPSN Sekolah Resmi",
+            "accent": false,
+            "tampil": true
+        },
+        {
+            "value": "14+ Fasilitas",
+            "label": "Gedung 3 Lantai · Lab AC · Wi-Fi 120 Mbps",
+            "accent": false,
+            "tampil": true
+        },
+        {
+            "value": "15 Ekskul & Komunitas",
+            "label": "Robotika, Futsal, Silat, Game 3D, Dll",
+            "accent": true,
+            "tampil": true
+        }
+    ]
+}

@@ -1,0 +1,149 @@
+{
+    "meta_title": "SPMB 2027/2028 — SMK ITABA Gedangan",
+    "meta_description": "Informasi SPMB SMK ITABA tahun ajaran 2027/2028: jadwal gelombang, rincian biaya seragam siap pakai, beasiswa & program unggulan, persyaratan, brosur, dan formulir online.",
+    "hero_watermark": "ITABA",
+    "hero_eyebrow": "Penerimaan Siswa Baru · Tahun Ajaran 2027/2028",
+    "hero_title": "Langkah pertamamu<br>dimulai <em>di sini.</em>",
+    "hero_text": "Pilih bidang keahlian DKV atau TKR, siapkan berkas pendaftaran, dan bergabung bersama keluarga besar SMK ITABA.",
+    "hero_button": "Isi formulir pendaftaran",
+    "badge_image": "/assets/img/lencana-spmb.webp",
+    "jadwal_eyebrow": "01 — Jadwal pendaftaran",
+    "jadwal_title": "Pilih gelombang<br><em>yang sesuai.</em>",
+    "jadwal_text": "Pastikan mengecek informasi terbaru dengan panitia. Pendaftaran dibuka melalui 3 gelombang terstruktur lengkap dengan jadwal testing dan daftar ulang.",
+    "jadwal_jam": "Senin s.d. Sabtu · Pukul 07.00 s.d. 13.00 WIB",
+    "jadwal_catatan": "Pendaftaran sewaktu-waktu akan ditutup apabila pagu/kuota telah terpenuhi.",
+    "biaya_eyebrow": "02 — Rincian biaya",
+    "biaya_title": "Rencanakan<br><em>pendaftaranmu.</em>",
+    "biaya_text": "Informasi biaya resmi berdasarkan brosur SPMB SMK ITABA tahun ajaran 2027/2028.",
+    "biaya_cakupan": "<strong>Cakupan Biaya:</strong> Biaya gelombang di atas sudah mencakup <strong>5 stel seragam (sudah terjahit dan siap pakai)</strong>, atribut seragam lengkap, dan kegiatan MPLS (Masa Pengenalan Lingkungan Sekolah).",
+    "biaya_spp": "SPP diperkirakan tetap Rp200.000/bulan (mengacu pada bulan Juli 2026). Mohon konfirmasi nominal tahun ajaran 2027/2028 kepada panitia saat pendaftaran.",
+    "unggulan_eyebrow": "03 — Keunggulan & Beasiswa",
+    "unggulan_title": "Beasiswa &amp; program<br><em>unggulan sekolah.</em>",
+    "unggulan_text": "SMK ITABA menghadirkan dukungan beasiswa serta program unggulan keagamaan, kewirausahaan, hingga penyaluran magang dan kerja ke Jepang.",
+    "beasiswa_judul": "Beasiswa Unggulan Sekolah",
+    "beasiswa_sub": "Dukungan biaya pendidikan bagi siswa berprestasi & membutuhkan",
+    "beasiswa_list": [
+        "Beasiswa Prestasi",
+        "Beasiswa Program Tahfidz",
+        "Beasiswa Siswa Kurang Mampu",
+        "Beasiswa PIP (Program Indonesia Pintar)"
+    ],
+    "prog_unggulan_judul": "Program Unggulan Sekolah",
+    "prog_unggulan_sub": "Penguatan karakter santri, kemandirian & karier global",
+    "prog_unggulan_list": [
+        "Program Diniyah",
+        "Program Tahfidz Al-Qur'an",
+        "Program Kewirausahaan",
+        "Program Magang di Jepang",
+        "Penyaluran Tenaga Kerja melalui BKK Disnaker"
+    ],
+    "syarat_eyebrow": "04 — Persyaratan",
+    "syarat_title": "Siapkan berkas<br><em>pendaftaran.</em>",
+    "syarat_text": "Isi formulir pendaftaran dengan melampirkan berkas persyaratan berikut dan melunasi biaya formulir pendaftaran sebesar Rp100.000.",
+    "brosur_eyebrow": "05 — Brosur Resmi SPMB",
+    "brosur_title": "Lihat &amp; unduh<br><em>brosur lengkap.</em>",
+    "brosur_text": "Klik gambar brosur di bawah untuk memperbesar tampilan penuh, atau unduh file PDF untuk disimpan dan dibagikan.",
+    "brosur_img1": "/assets/img/brosur-spmb-1.webp",
+    "brosur_img2": "/assets/img/brosur-spmb-2.webp",
+    "brosur_file": "/assets/docs/brosur-spmb-smk-itaba.pdf",
+    "brosur_btn": "Unduh Brosur SPMB (PDF)",
+    "daftar_eyebrow": "06 — Daftar dan bertanya",
+    "daftar_title": "Semua informasi<br><em>dalam genggaman.</em>",
+    "daftar_text": "Scan QR code untuk langsung membuka formulir pendaftaran online (Tally) atau menghubungi WhatsApp admin SPMB.",
+    "qr_form": "/assets/img/qr-formulir-spmb.png",
+    "qr_form_label": "SCAN UNTUK MENDAFTAR",
+    "qr_form_title": "Formulir SPMB Online",
+    "qr_admin": "/assets/img/qr-admin-spmb.png",
+    "qr_admin_label": "INFORMASI PENDAFTARAN",
+    "qr_admin_title": "WA Admin SPMB",
+    "qr_admin_text": "Scan untuk menghubungi nomor WhatsApp resmi panitia sekolah.",
+    "lokasi_eyebrow": "Sekretariat pendaftaran",
+    "lokasi_title": "Datang langsung<br>ke <em>SMK ITABA.</em>",
+    "ketua_panitia": "Ketua Panitia PPDB: Muis Lidinillah, S.Pd.",
+    "lokasi_note": "Catatan: Pendaftaran juga dapat diserahkan melalui perwakilan di SMP/MTs asal.",
+    "gelombang": [
+        {
+            "label": "Gelombang Istimewa",
+            "tanggal": "01 Nov — 30 Des 2026",
+            "testing": "09 Januari 2027",
+            "daftar_ulang": "16 Nov — 31 Des 2026",
+            "keterangan": "Periode pendaftaran awal",
+            "featured": true,
+            "tampil": true
+        },
+        {
+            "label": "Gelombang 1",
+            "tanggal": "01 Jan — 30 Mar 2027",
+            "testing": "03 April 2027",
+            "daftar_ulang": "01 Apr — 30 Mei 2027",
+            "keterangan": "Periode pendaftaran reguler 1",
+            "featured": false,
+            "tampil": true
+        },
+        {
+            "label": "Gelombang 2",
+            "tanggal": "01 Apr — 10 Jul 2027",
+            "testing": "10 Juli 2027",
+            "daftar_ulang": "10 — 31 Jul 2027",
+            "keterangan": "Periode pendaftaran reguler 2",
+            "featured": false,
+            "tampil": true
+        }
+    ],
+    "biaya": [
+        {
+            "item": "Formulir pendaftaran",
+            "nominal": "Rp100.000",
+            "tampil": true
+        },
+        {
+            "item": "Gelombang Istimewa",
+            "nominal": "Rp2.400.000",
+            "tampil": true
+        },
+        {
+            "item": "Gelombang 1",
+            "nominal": "Rp2.800.000",
+            "tampil": true
+        },
+        {
+            "item": "Gelombang 2",
+            "nominal": "Rp3.200.000",
+            "tampil": true
+        }
+    ],
+    "syarat": [
+        {
+            "teks": "Fotokopi ijazah / SKHU / SKL dari SMP/MTs asal terlegalisir — 2 lembar",
+            "tampil": true
+        },
+        {
+            "teks": "Fotokopi ijazah / SKHU / SKL dari SD/MI asal terlegalisir — 2 lembar",
+            "tampil": true
+        },
+        {
+            "teks": "Fotokopi Akta Kelahiran — 2 lembar",
+            "tampil": true
+        },
+        {
+            "teks": "Fotokopi Kartu Keluarga (KK) — 2 lembar",
+            "tampil": true
+        },
+        {
+            "teks": "Fotokopi KTP orang tua (Ayah dan Ibu) — 2 lembar",
+            "tampil": true
+        },
+        {
+            "teks": "Fotokopi kartu KIP / PIP / KPS / PKH — 2 lembar (jika ada)",
+            "tampil": true
+        },
+        {
+            "teks": "Pas foto hitam putih 3×4 (berseragam SMP/MTs asal) — 4 lembar",
+            "tampil": true
+        },
+        {
+            "teks": "Foto / cetak NISN dari web (https://nisn.data.kemdikbud.go.id/page/data) — 2 lembar",
+            "tampil": true
+        }
+    ]
+}

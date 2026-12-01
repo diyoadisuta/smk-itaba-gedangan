@@ -1,0 +1,253 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { activeSorted, getIdentitas, reader } from '../lib/content';
+import { assetUrl, paragraphs, rich, youtubeId } from '../lib/format';
+import { renderIcon } from '../lib/icons';
+
+const id = await getIdentitas();
+const beranda = (await reader.singletons.beranda.read())!;
+const spmb = (await reader.singletons.spmb.read())!;
+const sambutan = (await reader.singletons.sambutanPage.read())!;
+
+const gelombang = spmb.gelombang.filter((g) => g.tampil !== false);
+const stats = beranda.stats.filter((st) => st.tampil !== false);
+const programs = activeSorted(await reader.collections.program.all());
+const awards = activeSorted(await reader.collections.prestasi.all())
+  .filter((a) => a.entry.beranda)
+  .slice(0, 3);
+const ytId = youtubeId(id.youtube_url);
+const heroImg = assetUrl(beranda.hero_image);
+---
+<BaseLayout title={beranda.meta_title} description={beranda.meta_description} activePage="beranda">
+  <main id="konten">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" role="img" aria-label={`Gedung ${id.site_name}`} style={`background-image:url('${heroImg}')`}></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow reveal">{beranda.hero_eyebrow}</p>
+          <h1 id="hero-title" class="reveal" data-delay="1" set:html={rich(beranda.hero_title)} />
+          <p class="hero-lede reveal" data-delay="2">{beranda.hero_lede}</p>
+          <div class="hero-actions reveal" data-delay="3">
+            <a class="btn btn-lime" id="hero-program-btn" href="/program">Jelajahi program <span class="arrow">→</span></a>
+            <a class="btn btn-ghost" id="hero-profil-btn" href="/profil">Kenali {id.site_name}</a>
+          </div>
+          <div class="hero-values reveal" data-delay="4">
+            {beranda.hero_values.map((val) => <span>{val}</span>)}
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" data-delay="3" aria-label="Info SPMB">
+          <span class="badge">{id.spmb_label}</span>
+          <h2>{beranda.hero_card_title}</h2>
+          <p>{beranda.hero_card_subtitle}</p>
+          <ul class="wave-list">
+            {gelombang.map((w) => (
+              <li><span>{w.label}</span><strong>{w.tanggal}</strong></li>
+            ))}
+          </ul>
+          <a class="link-arrow" href="/spmb">Info pendaftaran lengkap <span>→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" aria-label={`Sekilas ${id.site_name}`}>
+      <div class="container">
+        <div class="stats-grid reveal">
+          {stats.map((st) => (
+            <div class:list={['stat', { 'stat--accent': st.accent }]}>
+              <strong>{st.value}</strong>
+              <span>{st.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang singkat -->
+    <section class="section" aria-labelledby="tentang-title">
+      <div class="container split">
+        <div class="media-frame reveal">
+          <img src={assetUrl(beranda.tentang_image)} alt={`Tampak gedung ${id.site_name}`} loading="lazy" />
+          <span class="media-tag">{beranda.tentang_tag}</span>
+          <div class="media-float"><strong>{id.tahun_berdiri}</strong><span>Tahun berdiri</span></div>
+        </div>
+        <div class="split-copy reveal" data-delay="1">
+          <p class="eyebrow">{beranda.tentang_eyebrow}</p>
+          <h2 id="tentang-title" class="display" set:html={rich(beranda.tentang_title)} />
+          <p class="lead">{beranda.tentang_lead}</p>
+          <Fragment set:html={paragraphs(beranda.tentang_text)} />
+          <a class="link-arrow" href="/profil">Selengkapnya tentang profil sekolah <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program singkat -->
+    <section class="section section--tint" aria-labelledby="program-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{beranda.program_eyebrow}</p>
+            <h2 id="program-title" class="display" set:html={rich(beranda.program_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{beranda.program_text}</p>
+        </div>
+        <div class="tile-grid">
+          {programs.map(({ slug, entry: pr }, i) => {
+            const style = pr.gaya === 'tkr' ? 'tkr' : 'dkv';
+            return (
+              <a
+                class={`tile tile--${style} reveal`}
+                id={`tile-${slug}`}
+                data-delay={i > 0 ? String(i % 3) : undefined}
+                href={`/program#${slug}`}
+              >
+                <span class="tile-symbol" aria-hidden="true">{pr.simbol || '✳'}</span>
+                <div class="tile-top">
+                  <span class:list={['icon-badge', { 'icon-badge--lime': style === 'dkv' }]} set:html={renderIcon(pr.icon || 'star')} />
+                  <span class="tile-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div>
+                  <p class="tile-code">{pr.kode}</p>
+                  <h3>{pr.nama}{pr.singkatan && <> <small>{pr.singkatan}</small></>}</h3>
+                  <p>{pr.ringkasan}</p>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Fasilitas & Ekskul Teaser -->
+    <section class="section" aria-labelledby="fasilitas-teaser-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow">{beranda.fasilitas_eyebrow}</p>
+            <h2 id="fasilitas-teaser-title" class="display" set:html={rich(beranda.fasilitas_title)} />
+          </div>
+          <p class="reveal" data-delay="1">{beranda.fasilitas_text}</p>
+        </div>
+
+        <div class="tile-grid">
+          <article class="facility-category reveal" style="padding:34px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+            <div>
+              <span class="badge" style="margin-bottom:14px">{beranda.fas_card_badge}</span>
+              <h3 style="font-size:26px;font-weight:800;color:var(--forest);margin-bottom:12px;letter-spacing:-.02em">{beranda.fas_card_title}</h3>
+              <p style="color:var(--muted);font-size:14.5px;line-height:1.7">{beranda.fas_card_text}</p>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="/profil#fasilitas">Lihat semua fasilitas <span class="arrow">→</span></a>
+            </div>
+          </article>
+
+          <article class="ekskul-category reveal" data-delay="1" style="padding:34px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+            <div>
+              <span class="badge" style="margin-bottom:14px;background:var(--forest);color:var(--lime)">{beranda.eks_card_badge}</span>
+              <h3 style="font-size:26px;font-weight:800;color:var(--forest);margin-bottom:12px;letter-spacing:-.02em">{beranda.eks_card_title}</h3>
+              <p style="color:var(--muted);font-size:14.5px;line-height:1.7">{beranda.eks_card_text}</p>
+            </div>
+            <div>
+              <a class="btn btn-lime" href="/profil#ekskul">Jelajahi ekskul &amp; komunitas <span class="arrow">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sambutan singkat -->
+    <section class="section quote-band on-dark" aria-labelledby="sambutan-title">
+      <div class="container quote-grid">
+        <div class="quote-photo reveal">
+          <img src={assetUrl(sambutan.kepsek_foto)} alt={`${sambutan.kepsek_nama}, ${sambutan.kepsek_jabatan}`} loading="lazy" />
+          <span>{sambutan.kepsek_label}</span>
+        </div>
+        <div class="reveal" data-delay="1">
+          <p class="eyebrow" id="sambutan-title">{beranda.sambutan_eyebrow}</p>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>{beranda.sambutan_quote}</blockquote>
+          <div class="quote-sign">
+            <div><strong>{sambutan.kepsek_nama}</strong><span>{sambutan.kepsek_jabatan}</span></div>
+            <a class="link-arrow" href="/sambutan">Sambutan &amp; jajaran pendidik <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Profil & Prestasi Siswa Showcase -->
+    <section class="section section--tint" aria-labelledby="galeri-home-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">{beranda.video_eyebrow}</p>
+            <h2 id="galeri-home-title" class="display" set:html={rich(beranda.video_title)} />
+          </div>
+          <p>{beranda.video_text}</p>
+        </div>
+
+        <div class="home-showcase reveal">
+          <div>
+            {ytId && (
+              <a
+                class="video-facade"
+                href={`https://youtu.be/${ytId}`}
+                target="_blank"
+                rel="noreferrer"
+                data-yt={ytId}
+                data-title={`Video Profil ${id.site_name}`}
+                aria-label={`Putar video profil ${id.site_name}`}
+              >
+                <img
+                  src={`https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`}
+                  alt={`Cuplikan video profil ${id.site_name}`}
+                  loading="lazy"
+                  width="1280"
+                  height="720"
+                  onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${ytId}/hqdefault.jpg'`}
+                />
+                <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>
+                <span class="video-label"><strong>{beranda.video_label}</strong><small>Klik untuk memutar langsung</small></span>
+              </a>
+            )}
+          </div>
+
+          <div class="home-awards">
+            {awards.map(({ entry: aw }) => (
+              <a class="home-award" href="/galeri#prestasi">
+                <img src={assetUrl(aw.foto)} alt={aw.alt || aw.judul} width="96" height="80" loading="lazy" />
+                <div>
+                  <small>{aw.beranda_label || aw.meta}</small>
+                  <strong>{aw.beranda_judul || aw.judul}</strong>
+                  <span>{aw.beranda_sub || aw.peringkat}</span>
+                </div>
+              </a>
+            ))}
+            <a class="link-arrow" href="/galeri">Lihat semua prestasi &amp; dokumentasi kegiatan <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SPMB -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <p class="eyebrow">{beranda.cta_eyebrow}</p>
+            <h2 id="cta-title" set:html={rich(beranda.cta_title)} />
+            <p>{beranda.cta_text}</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" id="cta-spmb-btn" href="/spmb">Info pendaftaran <span class="arrow">→</span></a>
+            <a class="btn btn-light" id="cta-kontak-btn" href="/kontak">Hubungi kami <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
