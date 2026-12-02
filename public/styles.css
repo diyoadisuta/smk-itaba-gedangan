@@ -1042,6 +1042,15 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
   .principal { margin: 18px 0 0 18px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .spmb-stamp { display: none; }
+  .spmb-badge-img {
+    position: static;
+    transform: none;
+    display: block;
+    margin: 28px auto 0;
+    width: 136px;
+    height: 136px;
+    border-radius: 18px;
+  }
   .map-wrap { min-height: 380px; }
 }
 
