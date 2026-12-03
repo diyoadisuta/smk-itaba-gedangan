@@ -1,3 +1,4 @@
+import React from 'react';
 import { config, fields, singleton, collection } from '@keystatic/core';
 import { ICON_SELECT_OPTIONS } from './src/lib/icons';
 
@@ -35,7 +36,15 @@ export default config({
       },
 
   ui: {
-    brand: { name: 'CMS SMK ITABA' },
+    brand: {
+      name: 'CMS SMK ITABA',
+      mark: () =>
+        React.createElement('img', {
+          src: '/assets/img/logo-itaba-256.png',
+          alt: 'Logo SMK ITABA',
+          style: { width: 28, height: 28, borderRadius: 6, objectFit: 'contain' },
+        }),
+    },
     navigation: {
       'Pengaturan & Halaman': [
         'identitas',

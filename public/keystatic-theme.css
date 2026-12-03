@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================================================
+   Tema SMK ITABA untuk Panel CMS Keystatic
+   Menyelaraskan warna forest green (#0f3b2e), lime (#c8f169),
+   dan cream (#f7f6f0) dengan website publik SMK ITABA.
+   ========================================================= */
+
+:root,
+html.kui-scheme--light,
+html.kui-scheme--auto {
+  --kui-typography-font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+
+  /* Latar & permukaan (Light Mode: krem lembut + putih bersih) */
+  --kui-color-background-canvas: #f7f6f0 !important;
+  --kui-color-background-surface: #ffffff !important;
+  --kui-color-background-surface-secondary: #f0f3ee !important;
+  --kui-color-background-surface-tertiary: #e6ece4 !important;
+
+  /* Garis & border kehijauan halus */
+  --kui-color-border-muted: #e0e7e1 !important;
+  --kui-color-border-neutral: #cbd6cd !important;
+  --kui-color-border-emphasis: #164f3e !important;
+  --kui-color-alias-border-focused: #0f3b2e !important;
+  --kui-color-alias-border-selected: #0f3b2e !important;
+
+  /* Aksen utama: Forest Green SMK ITABA (menggantikan biru/indigo bawaan) */
+  --kui-color-scale-indigo8: #1c624d !important;
+  --kui-color-scale-indigo9: #0f3b2e !important;
+  --kui-color-scale-indigo10: #164f3e !important;
+  --kui-color-scale-indigo11: #0b2d23 !important;
+  --kui-color-background-accent: #e8f3ec !important;
+  --kui-color-background-accent-emphasis: #0f3b2e !important;
+  --kui-color-foreground-accent: #0f3b2e !important;
+  --kui-color-alias-background-selected: rgba(15, 59, 46, 0.1) !important;
+  --kui-color-alias-background-selected-hovered: rgba(15, 59, 46, 0.16) !important;
+  --kui-color-alias-foreground-selected: #0f3b2e !important;
+}
+
+/* Mode Gelap (Dark Mode): Hijau hutan tua elegan + aksen hijau limau */
+html.kui-scheme--dark {
+  --kui-typography-font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+
+  --kui-color-background-canvas: #081c16 !important;
+  --kui-color-background-surface: #0e2b22 !important;
+  --kui-color-background-surface-secondary: #13382c !important;
+  --kui-color-background-surface-tertiary: #194738 !important;
+
+  --kui-color-border-muted: #1b4336 !important;
+  --kui-color-border-neutral: #265948 !important;
+  --kui-color-border-emphasis: #c8f169 !important;
+  --kui-color-alias-border-focused: #c8f169 !important;
+  --kui-color-alias-border-selected: #c8f169 !important;
+
+  --kui-color-scale-indigo8: #256e56 !important;
+  --kui-color-scale-indigo9: #1e634c !important;
+  --kui-color-scale-indigo10: #287a5f !important;
+  --kui-color-scale-indigo11: #c8f169 !important;
+  --kui-color-background-accent: rgba(200, 241, 105, 0.12) !important;
+  --kui-color-background-accent-emphasis: #1e6b52 !important;
+  --kui-color-foreground-accent: #c8f169 !important;
+  --kui-color-alias-background-selected: rgba(200, 241, 105, 0.14) !important;
+  --kui-color-alias-background-selected-hovered: rgba(200, 241, 105, 0.22) !important;
+  --kui-color-alias-foreground-selected: #c8f169 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.kui-scheme--auto {
+    --kui-color-background-canvas: #081c16 !important;
+    --kui-color-background-surface: #0e2b22 !important;
+    --kui-color-background-surface-secondary: #13382c !important;
+    --kui-color-background-surface-tertiary: #194738 !important;
+
+    --kui-color-border-muted: #1b4336 !important;
+    --kui-color-border-neutral: #265948 !important;
+    --kui-color-border-emphasis: #c8f169 !important;
+    --kui-color-alias-border-focused: #c8f169 !important;
+    --kui-color-alias-border-selected: #c8f169 !important;
+
+    --kui-color-scale-indigo8: #256e56 !important;
+    --kui-color-scale-indigo9: #1e634c !important;
+    --kui-color-scale-indigo10: #287a5f !important;
+    --kui-color-scale-indigo11: #c8f169 !important;
+    --kui-color-background-accent: rgba(200, 241, 105, 0.12) !important;
+    --kui-color-background-accent-emphasis: #1e6b52 !important;
+    --kui-color-foreground-accent: #c8f169 !important;
+    --kui-color-alias-background-selected: rgba(200, 241, 105, 0.14) !important;
+    --kui-color-alias-background-selected-hovered: rgba(200, 241, 105, 0.22) !important;
+    --kui-color-alias-foreground-selected: #c8f169 !important;
+  }
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
